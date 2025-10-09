@@ -7,25 +7,55 @@ import HeroContent from "./HeroContent";
 
 const slides = [
   { 
-    src: "/images/about/education-children.jpg", 
+    src: "/images/herosec/1.jpg", 
     alt: "Volunteers teaching children in a rural area.", 
     caption: "Delivering clean water solutions to remote villages.",
   },
   { 
-    src: "/images/about/flood.png", 
-    alt: "Children in a classroom supported by CareNet.", 
-    caption: "Educating the next generation through sustainable funding.",
+    src: "/images/herosec/2.jpg", 
+    alt: "People donating to help war victims and refugees in need.", 
+    caption: "This donation initiative aims to assist war-affected civilians by providing essential supplies, healthcare, and safe shelter. Every small donation can bring hope to those suffering from the impacts of war."
   },
   { 
-    src: "/images/about/war.jpg", 
+    src: "/images/herosec/3.jpg", 
     alt: "Medical volunteers attending to a patient.", 
     caption: "Providing essential healthcare services in disaster zones.",
   },
   { 
-    src: "/images/about/medical-children.jpg", 
+    src: "/images/herosec/4.jpg", 
     alt: "Medical volunteers attending to a patient.", 
     caption: "Providing essential healthcare services in disaster zones.",
   },
+   { 
+    src: "/images/herosec/5.jpg", 
+    alt: "Medical volunteers attending to a patient.", 
+    caption: "Providing essential healthcare services in disaster zones.",
+  },
+   { 
+    src: "/images/herosec/6.jpg", 
+    alt: "Medical volunteers attending to a patient.", 
+    caption: "Providing essential healthcare services in disaster zones.",
+  },
+   { 
+    src: "/images/herosec/7.jpg", 
+    alt: "Medical volunteers attending to a patient.", 
+    caption: "Providing essential healthcare services in disaster zones.",
+  },
+   { 
+    src: "/images/herosec/8.jpg", 
+    alt: "Medical volunteers attending to a patient.", 
+    caption: "Providing essential healthcare services in disaster zones.",
+  },
+  { 
+    src: "/images/herosec/9.jpg", 
+    alt: "Medical volunteers attending to a patient.", 
+    caption: "Providing essential healthcare services in disaster zones.",
+  },
+  { 
+    src: "/images/herosec/10.jpg", 
+    alt: "Medical volunteers attending to a patient.", 
+    caption: "Providing essential healthcare services in disaster zones.",
+  }
 ];
 
 const HeroSection = () => {
@@ -39,7 +69,7 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <section className="relative h-[80vh] min-h-[600px] w-full flex items-center justify-center text-white overflow-hidden">
+    <section className="relative h-[85vh] min-h-[600px] w-full flex items-center justify-center text-white overflow-hidden">
       {/* 🔹 Background Image Slideshow */}
       <div className="absolute inset-0 w-full h-full">
         {slides.map((slide, index) => (

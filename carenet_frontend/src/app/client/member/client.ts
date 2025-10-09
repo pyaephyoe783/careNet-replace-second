@@ -5,5 +5,7 @@ export async function createCampaign(formData: FormData) {
     const response = await client.post("/member/campaign", formData, {
         headers: { "Content-Type": "multipart/form-data" },
     });
-    return response.data; // returns { data: <campaignId> }
+    return 
+    
+    response.data; // returns { data: <campaignId> }
 }

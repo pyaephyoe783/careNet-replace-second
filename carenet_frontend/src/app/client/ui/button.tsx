@@ -1,6 +1,6 @@
 'use client'
 
-import { cn } from "@/lib/utils"; // class names တွေကို ပေါင်းစည်းပေးမယ့် utility
+import { cn } from "@/app/lib/utils"; // class names တွေကို ပေါင်းစည်းပေးမယ့် utility
 import React from "react";
 
 // Button ရဲ့ Properties (Props) တွေကို သတ်မှတ်ခြင်း

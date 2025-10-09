@@ -1,8 +1,9 @@
 'use client'
 
 import React from 'react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/app/client/ui/button';
 import { Heart, BookOpen } from 'lucide-react';
+import Link from 'next/link';
 
 const HeroContent = () => {
   return (
@@ -37,18 +38,22 @@ const HeroContent = () => {
           <Heart size={20} className="mr-2 fill-white text-white" /> Start Donating
         </Button>
 
-      
-        <Button 
+      <Link href="#commitment">
+       <Button 
           variant="outline" 
           size="lg"
           onClick={() => console.log("Navigate to /about")}
           className="
-            bg-white/10 text-white border-white/40 
-            hover:bg-white/20 transition-colors backdrop-blur-sm
+            bg-white/10 text-white
+            hover:bg-white/20 transition-colors backdrop-blur-sm hover:outline-0
           "
         >
           <BookOpen size={20} className="mr-2" /> Learn More
         </Button>
+      
+       </Link> 
+
+       
       </div>
 
     </div>

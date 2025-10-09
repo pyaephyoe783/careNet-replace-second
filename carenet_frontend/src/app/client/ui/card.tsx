@@ -1,6 +1,6 @@
 // src/components/ui/card.tsx
 import * as React from "react";
-import { cn } from "@/lib/utils"; // cn utility function ကို import လုပ်ပါ
+import { cn } from "@/app/lib/utils"; // cn utility function ကို import လုပ်ပါ
 
 // 💡 ဤ Card Component သည် Dashboard နှင့် Campaign Card များတွင် အခြေခံအဖြစ် အသုံးပြုသည်
 

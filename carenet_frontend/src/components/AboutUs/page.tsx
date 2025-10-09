@@ -37,7 +37,7 @@ const AboutUsPage = () => {
            <AboutHeader /> */}
    
 
-        <main className="container mx-auto px-4 py-16">
+        <main className="container mx-auto px-4 py-16" id="aboutus">
 
             {/* 2. Mission & Values Cards Section */}
             <section className="mb-16">
@@ -49,7 +49,7 @@ const AboutUsPage = () => {
                 </div>
             </section>
 
-            <section>
+            <section id="commitment" className="mb-16">
               <ComitmentSection />
             </section>
             <HistorySection />
@@ -57,7 +57,7 @@ const AboutUsPage = () => {
             <ImpactStats />
             <FaqSection />
             {/* 4. Contact/CTA Section (ပိုပြီး Real World ဆန်စေရန်) */}
-            <section className="bg-white p-10 rounded-xl shadow-lg border border-gray-100">
+            <section className="bg-white p-10 rounded-xl shadow-lg border border-gray-100" id="contact">
                 <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">Get In Touch</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     

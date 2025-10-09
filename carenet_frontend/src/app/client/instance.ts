@@ -3,16 +3,21 @@ import axios, { AxiosInstance, InternalAxiosRequestConfig } from "axios";
 import { authStore } from "../store/auth-result.store";
 import { refreshToken } from "./anonymous/client";
 
+// export async function fetchImages() {
+//   return axios.get("http://10.10.1.87:8080").then((response) => response.data);
+// }
+
+
 export function anonymousClient() {
     return axios.create({
-        baseURL: 'http://10.36.219.214:8080/anonymous',
+        baseURL: 'http://10.10.1.109:8080/anonymous',
         timeout: 3000
     })
 }
 
 export function securedClient(): AxiosInstance {
   const instance = axios.create({
-    baseURL: "http://10.36.219.214:8080",
+    baseURL: "http://10.10.1.109:8080",
     timeout: 5000,
   });
 

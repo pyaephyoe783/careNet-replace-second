@@ -1,6 +1,7 @@
+
 import { ApiResponse } from "../../dto";
 import { anonymousClient, securedClient } from "../instance";
-import { AuthResult, SignInForm, SignUpForm } from "../../dto/common";
+import { AddressResult, AuthResult, CampaignResult, DonationForm, SignInForm, SignUpForm } from "../../dto/common";
 import { handleError } from "../../dto/errorhandler";
 
 
@@ -39,6 +40,32 @@ export async function getTownshipsByDistrict(districtId: number):Promise<Address
     const response = await anonymousClient().get(`/address/townships/${districtId}`).catch(handleError)
     return response?.data
 }
+
+export async function getAllCampaignByCategory(categoryId: number):Promise<CampaignResult[]> {
+    const response = await anonymousClient().get(`/campaign/category/${categoryId}`).catch(handleError)
+    return response?.data
+}
+
+export async function donateCampaign(form: DonationForm): Promise<any> {
+    const response = await securedClient()
+        .post(`/member/donation`, form)  // ✅ just send the form directly
+        .catch(handleError);
+
+    return response?.data;
+}
+
+export async function getMyCampains(): Promise<CampaignResult[]> {
+    const response = await securedClient()
+        .get(`/member/campaign`)
+        .catch(handleError);
+
+    return response?.data;
+}          
+
+
+
+
+
 
 
 

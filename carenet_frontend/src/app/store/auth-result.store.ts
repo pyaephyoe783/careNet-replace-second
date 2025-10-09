@@ -1,6 +1,7 @@
-import { AuthResult } from "@/app/anonymous/common"
+
 import { create } from "zustand"
 import { persist, createJSONStorage } from "zustand/middleware"
+import { AuthResult } from "../dto/common"
 
 type AuthStoreType = {
   auth?: AuthResult
