@@ -1,44 +1,44 @@
-'use client';
-
+import { Donation } from '@/app/store/useDashboardStore';
 import React from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/app/client/ui/card';
-import { Button } from '@/app/client/ui/button';
-import { useDashboardStore } from '@/app/store/useDashboardStore';
- // Dashboard Store မှ Data ယူမည်
+; // သင့် API Donation type နဲ့ adjust လုပ်ပါ
 
-const RecentDonationsList: React.FC = () => {
-    // 🔑 Dashboard Store မှ Data ယူခြင်း
-    const { recentDonations } = useDashboardStore();
+interface RecentDonationsListProps {
+  donations: Donation[];
+}
 
-    return (
-        <Card>
-            <CardHeader className='pb-3'>
-                <div className='flex justify-between items-center'>
-                    <CardTitle className="text-xl font-bold">Recent Donations</CardTitle>
-                    <Button variant="outline" size="sm" className="flex items-center">
-                        + New Donation
-                    </Button>
-                </div>
-            </CardHeader>
-            <CardContent className='space-y-4'>
-                {/* Donation List Items */}
-                {recentDonations.map((item, index) => (
-                    <div key={index} className="flex justify-between items-center border-b pb-3 last:border-b-0 last:pb-0">
-                        <div>
-                            <p className="font-semibold text-gray-700">{item.title}</p>
-                            <p className="text-sm text-gray-500">{item.date}</p>
-                        </div>
-                        <div className="text-right">
-                            <p className="font-bold text-green-600">${item.amount}</p>
-                            <span className="text-xs text-gray-400">{item.status}</span>
-                        </div>
-                    </div>
-                ))}
-                {/* Data မရှိရင် ပြရန် */}
-                {recentDonations.length === 0 && <p className='text-center text-gray-500 py-4'>No recent donations found.</p>}
-            </CardContent>
-        </Card>
-    );
+const RecentDonationsList: React.FC<RecentDonationsListProps> = ({ donations }) => {
+  if (!donations.length) {
+    return <div className="text-gray-500 p-4">No recent donations yet.</div>;
+  }
+
+  return (
+    <div className="bg-white p-4 rounded-lg shadow">
+      <h2 className="text-lg font-semibold mb-4">Recent Donations</h2>
+      <ul>
+        {donations.map((donation, idx) => (
+          <li
+            key={idx}
+            className="flex justify-between py-2 border-b last:border-b-0"
+          >
+            <div>
+              <p className="font-medium">{donation.title}</p>
+              <p className="text-sm text-gray-500">{donation.date}</p>
+            </div>
+            <div className="text-right">
+              <p className="font-medium">${donation.amount.toLocaleString()}</p>
+              <p
+                className={`text-sm ${
+                  donation.status === 'Completed' ? 'text-green-500' : 'text-yellow-500'
+                }`}
+              >
+                {donation.status}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 };
 
 export default RecentDonationsList;

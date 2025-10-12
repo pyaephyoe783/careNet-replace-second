@@ -1,48 +1,28 @@
-'use client';
-
 import React from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/app/client/ui/card';
-import { Button } from '@/app/client/ui/button';
-import { useDashboardStore } from '@/app/store/useDashboardStore';
- // Dashboard Store မှ Data ယူမည်
 
-const MonthlyGoalCard: React.FC = () => {
-    // 🔑 Dashboard Store မှ Data ယူခြင်း
-    const { monthlyGoal, raisedThisMonth } = useDashboardStore();
+interface MonthlyGoalCardProps {
+  raised: number;
+  goal: number;
+}
 
-    const monthlyGoalProgress = monthlyGoal > 0 ? Math.round((raisedThisMonth / monthlyGoal) * 100) : 0;
-    const remainingToGoal = monthlyGoal - raisedThisMonth;
+const MonthlyGoalCard: React.FC<MonthlyGoalCardProps> = ({ raised, goal }) => {
+  const percentage = goal > 0 ? Math.min((raised / goal) * 100, 100) : 0;
 
-    return (
-        <Card className='h-full flex flex-col'>
-            <CardHeader>
-                <CardTitle className="text-xl font-bold">Monthly Donation Goal</CardTitle>
-            </CardHeader>
-            <CardContent className='flex-grow flex flex-col justify-between'>
-                <div>
-                    {/* Progress Bar */}
-                    <div className="w-full bg-gray-200 rounded-full h-3 mb-4">
-                        <div 
-                            className="h-3 bg-blue-600 rounded-full transition-all duration-500" 
-                            style={{ width: `${monthlyGoalProgress}%` }} 
-                        ></div>
-                    </div>
-                    {/* Progress Text */}
-                    <div className="flex justify-between text-sm font-semibold mb-2">
-                        <span>${raisedThisMonth} / ${monthlyGoal}</span>
-                    </div>
-                    <p className="text-sm text-gray-500 mb-6">
-                        You're {monthlyGoalProgress}% towards your monthly goal! Just ${remainingToGoal > 0 ? remainingToGoal : 0} more to reach your target.
-                    </p>
-                </div>
-                
-                {/* CTA Button */}
-                <Button variant="gradient" className="w-full bg-green-500 hover:bg-green-600 font-bold">
-                    Continue Giving
-                </Button>
-            </CardContent>
-        </Card>
-    );
+  return (
+    <div className="bg-white p-4 rounded-lg shadow">
+      <h2 className="text-lg font-semibold mb-4">Monthly Goal</h2>
+      <div className="mb-2">
+        <p className="text-sm text-gray-500">Raised: ${raised.toLocaleString()} / Goal: ${goal.toLocaleString()}</p>
+      </div>
+      <div className="w-full bg-gray-200 rounded-full h-4">
+        <div
+          className="bg-emerald-500 h-4 rounded-full"
+          style={{ width: `${percentage}%` }}
+        />
+      </div>
+      <p className="text-right text-sm text-gray-500 mt-1">{percentage.toFixed(0)}%</p>
+    </div>
+  );
 };
 
 export default MonthlyGoalCard;

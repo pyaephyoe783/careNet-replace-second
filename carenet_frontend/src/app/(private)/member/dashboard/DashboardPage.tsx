@@ -1,101 +1,137 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import {
-  Heart,
-  TrendingUp,
-  Zap,
-  Users,
-  Loader2,
-  FolderKanban,
-  PiggyBank,
-  HandCoins,
-} from 'lucide-react';
+import { Heart, FolderKanban, PiggyBank, HandCoins, Loader2 } from 'lucide-react';
 
-import DashboardHeader from './DashboardHeader';
+import {
+  getTotalDonatedAmount,
+  getTotalCampaignSupported,
+  getMyCampaigns,
+  getDonationsRecived,
+} from '@/app/client/anonymous/client';
+
 import StatCard from './StatCard';
 import RecentDonationsList from './RecentDonationsList';
 import MonthlyGoalCard from './MonthlyGoalCard';
-import { DashboardStore, useDashboardStore } from '@/app/store/useDashboardStore';
-import { authStore } from '@/app/store/auth-result.store';
 
-const getStatCardsData = (store: DashboardStore) => [
-  {
-    title: 'Total Donated',
-    value: `$${store.totalDonated.toLocaleString()}`,
-    // subtext: '+15% from last month',
-    icon: HandCoins,
-    iconColor: 'text-rose-500', // warmer, donation feel
-  },
-  {
-    title: 'Campaigns Supported',
-    value: store.campaignsSupported.toLocaleString(),
-    // subtext: '3 new this month',
-    icon: Heart,
-    iconColor: 'text-pink-500', // community/support vibe
-  },
-  {
-    title: 'Total Campaigns Created',
-    value: store.impactScore.toString(),
-    // subtext: 'Your hosted campaigns',
-    icon: FolderKanban,
-    iconColor: 'text-indigo-500', // creative/project feel
-  },
-  {
-    title: 'Total Funds Received',
-    value: `$${store.livesImpacted.toLocaleString()}`,
-    // subtext: 'Overall raised amount',
-    icon: PiggyBank,
-    iconColor: 'text-emerald-500', // money/funding tone
-  },
-];
+// Types
+interface Donation {
+  title: string;
+  date: string;
+  amount: number;
+  status: 'Completed' | 'Pending';
+}
 
-const DashboardPage = () => {
-  const { auth, clearAuth } = authStore();
-  const isAuthenticated = !!auth;
+interface DashboardData {
+  totalDonated: number;
+  campaignsSupported: number;
+  totalCampaigns: number;
+  totalFundsReceived: number;
+  recentDonations: Donation[];
+  monthlyGoal: number;
+  raisedThisMonth: number;
+}
+
+const DashboardPage: React.FC = () => {
   const router = useRouter();
-  const store = useDashboardStore(); // Store တစ်ခုလုံးကို ယူသုံးခြင်း
+  const [auth, setAuth] = useState(true); // authStore logic သေချာရင် replace လုပ်ပါ
+  const [data, setData] = useState<DashboardData | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const statCardsData = getStatCardsData(store);
+  // Fetch API data
+  const fetchDashboardData = async () => {
+    setLoading(true);
+    setError(null);
 
-  // 🔑 Data Fetching Logic (Authentication/Loading/Error)
-  if (store.isLoading) {
+    try {
+      const [donated, supported, campaigns, funds] = await Promise.all([
+        getTotalDonatedAmount(),
+        getTotalCampaignSupported(),
+        getMyCampaigns(),
+        getDonationsRecived(),
+      ]);
+
+      setData({
+        totalDonated: donated.total || donated,
+        campaignsSupported: supported.count || supported,
+        totalCampaigns: campaigns.count || campaigns,
+        totalFundsReceived: funds.total || funds,
+        recentDonations: funds.recentDonations || [],
+        monthlyGoal: funds.monthlyGoal || 0,
+        raisedThisMonth: funds.raisedThisMonth || 0,
+      });
+    } catch (err) {
+      console.error(err);
+      setError('Failed to fetch dashboard data');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!auth) router.push('/login');
+    fetchDashboardData();
+  }, [auth, router]);
+
+  if (loading)
     return (
-      <div className="flex items-center justify-center min-h-[70vh] text-center text-xl text-gray-500">
+      <div className="flex items-center justify-center min-h-[70vh] text-xl text-gray-500">
         <Loader2 size={24} className="animate-spin mr-3" />
-        Loading your impact dashboard...
+        Loading dashboard...
       </div>
     );
-  }
 
-  if (store.error) {
-    return <div className="text-center text-red-600 p-8">Error: {store.error}</div>;
-  }
+  if (error)
+    return <div className="text-center text-red-600 p-8">{error}</div>;
+
+  if (!data) return null;
+
+  const statCardsData = [
+    {
+      title: 'Total Donated',
+      value: `$${data.totalDonated.toLocaleString()}`,
+      icon: HandCoins,
+      iconColor: 'text-rose-500',
+    },
+    {
+      title: 'Campaigns Supported',
+      value: data.campaignsSupported.toLocaleString(),
+      icon: Heart,
+      iconColor: 'text-pink-500',
+    },
+    {
+      title: 'Total Campaigns Created',
+      value: data.totalCampaigns.toString(),
+      icon: FolderKanban,
+      iconColor: 'text-indigo-500',
+    },
+    {
+      title: 'Total Funds Received',
+      value: `$${data.totalFundsReceived.toLocaleString()}`,
+      icon: PiggyBank,
+      iconColor: 'text-emerald-500',
+    },
+  ];
 
   return (
     <div className="min-h-screen bg-gray-50 py-12">
       <div className="container mx-auto px-4">
-        {/* 1. Header */}
-        <DashboardHeader />
+        <h1 className="text-2xl font-bold mb-8">Dashboard</h1>
 
-        {/* 2. Stat Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          {statCardsData.map((card, index) => (
-            <StatCard key={index} {...card} />
+          {statCardsData.map((card, idx) => (
+            <StatCard key={idx} {...card} />
           ))}
         </div>
 
-        {/* 3 & 4. Main Content */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* 3. Recent Donations List */}
           <div className="lg:col-span-2">
-            <RecentDonationsList />
+            <RecentDonationsList donations={data.recentDonations} />
           </div>
-
-          {/* 4. Monthly Goal Card */}
           <div className="lg:col-span-1">
-            <MonthlyGoalCard />
+            <MonthlyGoalCard raised={data.raisedThisMonth} goal={data.monthlyGoal} />
           </div>
         </div>
       </div>

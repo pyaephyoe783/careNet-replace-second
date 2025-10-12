@@ -113,6 +113,12 @@ export async function getDonationsRecived() {
     return response.data; 
 }
 
+// export async function getMyCreatedCampaigns() {
+//     const client = securedClient();
+//     const response = await client.get("/member/campaign");
+//     return response.data; 
+// }
+
 
 
 // export async function getAllCategories():Promise<CategoryResult[]> {
