@@ -68,7 +68,7 @@ const CategoryCampaignsPage = () => {
             {campaign.imageUrls && campaign.imageUrls.length > 0 ? (
               <div className="relative w-full h-48">
                 <Image
-                  src={`http://10.10.1.87:8080${campaign.imageUrls[0]}`}
+                  src={`http://10.36.219.214:8080${campaign.imageUrls[0]}`}
                   alt={campaign.title}
                   fill
                   className="object-cover"

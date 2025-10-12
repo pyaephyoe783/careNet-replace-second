@@ -62,11 +62,56 @@ export async function getMyCampains(): Promise<CampaignResult[]> {
     return response?.data;
 }          
 
+export async function getMemberAmount():Promise<number> {
+    const response = await anonymousClient()
+        .get(`/dashboard/userCount`)
+        .catch(handleError);
 
+    return response?.data;
+}
 
+export async function getTotalAmount():Promise<number> {
+    const response = await anonymousClient()
+        .get(`/dashboard/totalAmount`)
+        .catch(handleError);
 
+    return response?.data;
+    
+}
 
+export async function getCompleteTask():Promise<number> {
+    const response = await anonymousClient()
+        .get(`/dashboard/completed`)
+        .catch(handleError);
 
+    return response?.data;
+    
+}
+
+export async function getTotalDonatedAmount() {
+    const client = securedClient();
+    const response = await client.get("/member/donation");
+    return response.data; 
+}
+
+export async function getTotalCampaignSupported () {
+    const client = securedClient();
+    const response = await client.get("/member/donation/campaignCount");
+    return response.data;
+    
+}
+
+export async function getMyCampaigns() {
+    const client = securedClient();
+    const response = await client.get("/member/campaign/count");
+    return response.data; 
+}
+
+export async function getDonationsRecived() {
+    const client = securedClient();
+    const response = await client.get("/member/campaign/amount");
+    return response.data; 
+}
 
 
 

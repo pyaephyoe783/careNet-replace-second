@@ -10,14 +10,14 @@ import { refreshToken } from "./anonymous/client";
 
 export function anonymousClient() {
     return axios.create({
-        baseURL: 'http://10.10.1.109:8080/anonymous',
+        baseURL: 'http://10.36.219.214:8080/anonymous',
         timeout: 3000
     })
 }
 
 export function securedClient(): AxiosInstance {
   const instance = axios.create({
-    baseURL: "http://10.10.1.109:8080",
+    baseURL: "http://10.36.219.214:8080",
     timeout: 5000,
   });
 

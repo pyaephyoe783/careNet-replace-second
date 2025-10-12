@@ -44,7 +44,7 @@ const Categories = () => {
           const linkHref = `/campaign/category/${category.id}`;
           const hasImage = !!category.imageUrl;
           const imageSrc = hasImage
-            ? `http://10.10.1.87:8080${category.imageUrl}`
+            ? `http://10.36.219.214:8080${category.imageUrl}`
             : "/default-category.png"; // fallback image
 
           return (

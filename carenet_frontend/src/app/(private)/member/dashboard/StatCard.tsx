@@ -6,12 +6,11 @@ import { LucideIcon, ArrowUpRight } from 'lucide-react';
 interface StatCardProps {
     title: string;
     value: string;
-    subtext: string;
     icon: LucideIcon;
     iconColor: string; // Tailwind class string, e.g., 'text-blue-500'
 }
 
-const StatCard: React.FC<StatCardProps> = ({ title, value, subtext, icon: Icon, iconColor }) => {
+const StatCard: React.FC<StatCardProps> = ({ title, value, icon: Icon, iconColor }) => {
     return (
         <Card className="hover:shadow-lg transition-shadow duration-300">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -24,12 +23,8 @@ const StatCard: React.FC<StatCardProps> = ({ title, value, subtext, icon: Icon, 
                 {/* ကိန်းဂဏန်း Value */}
                 <div className="text-3xl font-bold text-gray-800">{value}</div>
                 
-                {/* Subtext/Change Rate */}
-                <p className="text-xs text-green-500 pt-1 flex items-center">
-                    {/* Subtext မှာ '+' ပါမှ Arrow Icon ကို ပြပါမည် */}
-                    {subtext && subtext.includes('+') && <ArrowUpRight size={12} className="mr-1" />} 
-                    {subtext}
-                </p>
+            
+                
             </CardContent>
         </Card>
     );

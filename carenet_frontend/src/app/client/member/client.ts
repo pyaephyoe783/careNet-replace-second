@@ -7,5 +7,6 @@ export async function createCampaign(formData: FormData) {
     });
     return 
     
-    response.data; // returns { data: <campaignId> }
+    response.data; 
 }
+
