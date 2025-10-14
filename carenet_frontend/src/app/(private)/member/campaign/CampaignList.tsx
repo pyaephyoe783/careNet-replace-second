@@ -1,204 +1,204 @@
+// 📂 app/member/campaigns/CampaignListContainer.tsx
+
 "use client";
-
 import React, { useEffect, useState } from "react";
-import { Search, Filter, List, Loader, AlertTriangle, PlusCircle, Clock, DollarSign } from "lucide-react";
+import { CampaignResult } from "@/app/dto/common";
 import { getMyCampains } from "@/app/client/anonymous/client";
- // သင့် API service
+import Link from "next/link";
+import MemberCampaignCard from "./MemberCampaignCard";
 
-export interface CampaignResult {
-  id: number;
-  title: string;
-  shortDescription: string;
-  content: string;
-  goalAmount: number;
-  currentAmount: number;
-  durationInDays: number;
-  isOrganization: boolean;
-  organizationName: string;
-  address: string;
-  phone: string;
-  email: string;
-  township: number;
-  categoryIdList: number[];
-  eventType: string;
-  status: string;
-  imageUrls: string[];
-  startDate: string;
-  endDate: string;
-  createdBy: string;
-}
 
-const formatCurrency = (amount: number) =>
-  new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: 0,
-  }).format(amount);
-
-// --- Campaign Card Component ---
-const MemberCampaignCard = ({ campaign }: { campaign: CampaignResult }) => {
-  const progress = Math.round((campaign.currentAmount / campaign.goalAmount) * 100);
-
-  return (
-    <div className="bg-gray-800 rounded-xl shadow-xl overflow-hidden transform transition duration-300 hover:shadow-2xl hover:scale-[1.01]">
-      <img
-        src={campaign.imageUrls[0] || "https://placehold.co/600x400/3e4c5b/ffffff?text=CareNet"}
-        alt={campaign.title}
-        className="w-full h-40 object-cover"
-      />
-      <div className="p-6">
-        <div className="flex justify-between items-start mb-4">
-          <h3 className="text-xl font-bold text-white leading-tight pr-4">{campaign.title}</h3>
-          <span className="text-xs font-semibold px-3 py-1 rounded-full border bg-gray-500/20 text-gray-400 border-gray-500">
-            {campaign.status}
-          </span>
-        </div>
-
-        <div className="mb-4">
-          <p className="text-sm text-gray-400 mb-1 font-medium">Progress: {progress}%</p>
-          <div className="w-full bg-gray-700 rounded-full h-2.5">
-            <div
-              className="h-2.5 rounded-full bg-gradient-to-r from-indigo-500 to-pink-500 transition-all duration-500"
-              style={{ width: `${progress}%` }}
-            ></div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-4 text-sm text-gray-300 border-t border-gray-700 pt-4">
-          <div className="flex items-center gap-2">
-            <List size={18} className="text-teal-400" />
-            <span className="font-medium">Category:</span>
-            <span className="text-gray-300 truncate">{campaign.eventType}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Clock size={18} className="text-amber-400" />
-            <span className="font-medium">Deadline:</span>
-            <span className="text-gray-300">{campaign.endDate}</span>
-          </div>
-          <div className="flex items-center gap-2 col-span-2">
-            <DollarSign size={18} className="text-indigo-400" />
-            <span className="font-medium">Raised:</span>
-            <span className="text-white font-semibold">{formatCurrency(campaign.currentAmount)}</span>
-            <span className="text-gray-400">/ {formatCurrency(campaign.goalAmount)}</span>
-          </div>
-        </div>
-
-        <div className="mt-6 flex justify-between gap-3">
-          <button className="flex-1 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition duration-150 text-sm">
-            Manage
-          </button>
-          <button className="flex-1 py-2 bg-gray-700 text-gray-300 font-medium rounded-lg hover:bg-gray-600 transition duration-150 text-sm">
-            Details
-          </button>
-        </div>
-      </div>
+const LoadingState = () => (
+  <div className="p-8 md:p-10 text-center bg-white rounded-2xl shadow-lg animate-pulse">
+    <div className="flex flex-col items-center space-y-4">
+      <div className="w-12 h-12 bg-indigo-200 rounded-full animate-bounce"></div>
+      <p className="text-lg md:text-xl font-semibold text-indigo-600">
+        Loading your campaigns...
+      </p>
+      <p className="text-sm text-gray-500">Getting your campaign data ready</p>
     </div>
-  );
-};
+  </div>
+);
 
-// --- Main Campaign List Component ---
-const CampaignList = () => {
+const ErrorState = ({ message }: { message: string }) => (
+  <div className="p-6 md:p-8 text-center bg-gradient-to-br from-red-50 to-pink-50 rounded-2xl border border-red-200 shadow-lg">
+    <div className="inline-flex items-center justify-center w-16 h-16 bg-red-100 rounded-full mb-4">
+      <span className="text-2xl">⚠️</span>
+    </div>
+    <p className="text-lg md:text-xl font-bold text-red-700 mb-2">Failed to Load Data</p>
+    <p className="text-gray-600 mb-4">{message}</p>
+    <button
+      onClick={() => window.location.reload()}
+      className="px-6 py-2 bg-red-600 text-white font-medium rounded-lg hover:bg-red-700 transition transform hover:scale-105"
+    >
+      Try Again
+    </button>
+  </div>
+);
+
+const EmptyState = () => (
+  <div className="p-8 md:p-12 text-center border-2 border-dashed border-indigo-200 rounded-2xl bg-gradient-to-br from-white to-indigo-50 shadow-lg">
+    <div className="max-w-md mx-auto">
+      <div className="w-20 h-20 mx-auto mb-4 bg-indigo-100 rounded-full flex items-center justify-center">
+        <span className="text-3xl">🎯</span>
+      </div>
+      <p className="text-xl md:text-2xl font-semibold text-gray-700 mb-3">
+        No Campaigns Yet
+      </p>
+      <p className="text-gray-500 mb-6">
+        Start your journey by creating your first campaign and make a difference!
+      </p>
+      <Link
+        href="/member/campaigns/create"
+        className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-medium rounded-lg hover:from-indigo-700 hover:to-purple-700 transition transform hover:scale-105 shadow-lg"
+      >
+        <span>Create New Campaign</span>
+        <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+        </svg>
+      </Link>
+    </div>
+  </div>
+);
+
+export default function CampaignListContainer() {
   const [campaigns, setCampaigns] = useState<CampaignResult[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [filterStatus, setFilterStatus] = useState("All");
 
   useEffect(() => {
-    const loadCampaigns = async () => {
+    async function fetchCampaigns() {
       try {
+        setLoading(true);
         const data = await getMyCampains();
         setCampaigns(data || []);
         setError(null);
-      } catch (err) {
-        console.error(err);
-        setError("Failed to load campaigns.");
+      } catch (err: any) {
+        console.error("Fetch Campaigns Error:", err);
+        setError(
+          err.response?.data?.message || err.message || "An error occurred while fetching your campaigns."
+        );
       } finally {
         setLoading(false);
       }
-    };
-    loadCampaigns();
+    }
+
+    fetchCampaigns();
   }, []);
 
-  const filteredCampaigns = campaigns.filter(c => {
-    const matchesSearch = c.title.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesStatus = filterStatus === "All" || c.status === filterStatus;
-    return matchesSearch && matchesStatus;
-  });
-
-  return (
-    <div className="p-4 sm:p-6 lg:p-8 bg-gray-900 min-h-full">
-      <div className="flex justify-between items-center mb-6 border-b border-gray-700 pb-4">
-        <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-          <List size={28} className="text-indigo-400" /> My Campaigns
-        </h1>
-        <button className="flex items-center gap-2 px-4 py-2 bg-teal-600 text-white font-semibold rounded-full hover:bg-teal-700 transition duration-150 shadow-md">
-          <PlusCircle size={20} /> Start New Campaign
-        </button>
-      </div>
-
-      {/* Search & Filter */}
-      <div className="bg-gray-800 p-4 rounded-xl shadow-inner mb-8 flex flex-col md:flex-row gap-4">
-        <div className="relative flex-1">
-          <Search size={20} className="absolute left-3 top-3 text-gray-400" />
-          <input
-            type="text"
-            placeholder="Search by campaign title..."
-            value={searchTerm}
-            onChange={e => setSearchTerm(e.target.value)}
-            className="w-full p-3 pl-10 bg-gray-700 border border-gray-600 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 text-gray-200 placeholder-gray-400"
-          />
+  // Header Stats Component
+  const HeaderStats = () => (
+    <div className="bg-white rounded-2xl shadow-lg p-6 mb-8">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h1 className="text-2xl md:text-3xl font-bold text-gray-900">My Campaigns</h1>
+          <p className="text-gray-600 mt-1">Manage and track your fundraising campaigns</p>
         </div>
-        <div className="relative">
-          <Filter size={20} className="absolute left-3 top-3 text-gray-400 pointer-events-none" />
-          <select
-            value={filterStatus}
-            onChange={e => setFilterStatus(e.target.value)}
-            className="w-full md:w-48 p-3 pl-10 bg-gray-700 border border-gray-600 rounded-lg text-gray-200 appearance-none focus:ring-indigo-500 focus:border-indigo-500"
+        <div className="flex items-center space-x-4">
+          <div className="text-center">
+            <div className="text-2xl font-bold text-indigo-600">{campaigns.length}</div>
+            <div className="text-sm text-gray-500">Total</div>
+          </div>
+          <Link
+            href="/member/campaign/create"
+            className="inline-flex items-center px-4 py-2 md:px-6 md:py-3 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition transform hover:scale-105 shadow-md"
           >
-            <option value="All">All Statuses</option>
-            <option value="Active">Active</option>
-            <option value="Completed">Completed</option>
-            <option value="Draft">Draft</option>
-            <option value="Suspended">Suspended</option>
-          </select>
-          <span className="absolute right-3 top-3 text-gray-400 pointer-events-none">▼</span>
+            <svg className="w-4 h-4 md:w-5 md:h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+            <span className="hidden sm:inline">New Campaign</span>
+            <span className="sm:hidden">New</span>
+          </Link>
         </div>
       </div>
-
-      {loading && (
-        <div className="text-center p-20 bg-gray-800 rounded-xl flex flex-col items-center justify-center">
-          <Loader size={32} className="text-indigo-400 animate-spin mb-4" />
-          <p className="text-xl text-gray-300">Loading Campaigns...</p>
-        </div>
-      )}
-
-      {error && !loading && (
-        <div className="text-center p-12 bg-red-900/50 border border-red-500 rounded-xl flex flex-col items-center">
-          <AlertTriangle size={32} className="text-red-400 mb-4" />
-          <p className="text-xl text-red-300">{error}</p>
-        </div>
-      )}
-
-      {!loading && !error && (
-        <>
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-            {filteredCampaigns.length > 0 ? (
-              filteredCampaigns.map(c => <MemberCampaignCard key={c.id} campaign={c} />)
-            ) : (
-              <div className="md:col-span-2 xl:col-span-3 text-center p-12 bg-gray-800 rounded-xl">
-                <p className="text-xl text-gray-400">No campaigns found.</p>
-              </div>
-            )}
-          </div>
-
-          <div className="mt-10 pt-4 border-t border-gray-700 text-center text-gray-500">
-            <p>Total Campaigns: {campaigns.length} | Filter Results: {filteredCampaigns.length}</p>
-          </div>
-        </>
-      )}
     </div>
   );
-};
 
-export default CampaignList;
+  if (loading) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <LoadingState />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <ErrorState message={error} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        {/* Header with Stats */}
+        <HeaderStats />
+
+        {/* Empty State */}
+        {campaigns.length === 0 && <EmptyState />}
+
+        {/* Campaigns Grid */}
+        {campaigns.length > 0 && (
+          <div className="space-y-6">
+            {/* Mobile View - Stacked Cards */}
+            <div className="block md:hidden space-y-4">
+              {campaigns.map((campaign) => (
+                <div key={campaign.id} className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300">
+                  <MemberCampaignCard campaign={campaign} />
+                </div>
+              ))}
+            </div>
+
+            {/* Tablet and Desktop View - Grid */}
+            <div className="hidden md:block">
+              <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                {campaigns.map((campaign) => (
+                  <div 
+                    key={campaign.id} 
+                    className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
+                  >
+                    <MemberCampaignCard campaign={campaign} />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            
+
+            {/* Footer Stats */}
+            <div className="bg-white rounded-2xl shadow-lg p-6 mt-8">
+              <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+                <div>
+                  <p className="text-sm text-gray-500">Showing {campaigns.length} campaign{campaigns.length !== 1 ? 's' : ''}</p>
+                </div>
+                <div className="flex space-x-6">
+                  <div className="text-center">
+                    <div className="text-lg font-semibold text-green-600">
+                      {campaigns.filter(c => c.status === 'ACTIVE').length}
+                    </div>
+                    <div className="text-xs text-gray-500">Active</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-lg font-semibold text-blue-600">
+                      {campaigns.filter(c => c.status === 'PENDING').length}
+                    </div>
+                    <div className="text-xs text-gray-500">Pending</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-lg font-semibold text-gray-600">
+                      {campaigns.filter(c => c.status === 'COMPLETED').length}
+                    </div>
+                    <div className="text-xs text-gray-500">Completed</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -7,9 +7,7 @@ import { AddressResult, CategoryResult } from "@/app/dto/common";
 import { userEmail } from "@/app/store/auth-result.store";
 import React, { useEffect, useState, useCallback } from "react";
 import { useForm } from "react-hook-form";
-
-
-
+import { useRouter } from "next/navigation"; // ✅ Import router
 
 interface CreateCampaignForm {
   title: string;
@@ -29,8 +27,9 @@ interface CreateCampaignForm {
 }
 
 export default function CampaignCreateForm() {
+  const router = useRouter(); // ✅ initialize router
   const { register, handleSubmit, watch, setValue, formState: { errors, isSubmitting } } = useForm<CreateCampaignForm>();
-  
+
   const [categories, setCategories] = useState<CategoryResult[]>([]);
   const [regions, setRegions] = useState<AddressResult[]>([]);
   const [districts, setDistricts] = useState<AddressResult[]>([]);
@@ -109,7 +108,7 @@ export default function CampaignCreateForm() {
     fetchTownships();
   }, [selectedDistrict]);
 
-  // Submit
+  // ✅ Submit
   const onSubmit = async (data: CreateCampaignForm) => {
     if (!selectedTownship) {
       alert("Please select a township.");
@@ -142,11 +141,12 @@ export default function CampaignCreateForm() {
         Array.from(data.photos).forEach(file => formData.append("files", file));
       }
 
-      const result = await securedClient().post("/member/campaign", formData, {
+      await securedClient().post("/member/campaign", formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
 
       alert("✅ Campaign created successfully!");
+      router.push("/member/campaign/CampaignList"); // 
     } catch (err) {
       console.error(err);
       alert("❌ Failed to create campaign.");
@@ -186,7 +186,6 @@ export default function CampaignCreateForm() {
         <input type="tel" placeholder="Phone" {...register("phone", { required: true })} className="w-full p-3 border rounded-lg" />
         <input type="email" placeholder="Email" {...register("email", { required: true })} className="w-full p-3 border rounded-lg" />
         <input type="text" placeholder="Request to" {...register("requestMessage", { required: true })} className="w-full p-3 border rounded-lg" />
-
 
         {/* Region → District → Township */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

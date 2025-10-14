@@ -4,8 +4,13 @@ import React from 'react';
 import { Button } from '@/app/client/ui/button';
 import { Heart, BookOpen } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+
+
+
 
 const HeroContent = () => {
+  const router = useRouter();
   return (
     <div className="flex flex-col items-center justify-center">
       <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-4 max-w-4xl leading-tight">
@@ -22,17 +27,19 @@ const HeroContent = () => {
       </h1>
       
 
-      <p className="text-lg md:text-xl text-white/90 max-w-3xl mb-10 mt-4">
-        Join millions of compassionate donors making a real difference in communities 
-        worldwide. Every donation, no matter the size, creates ripples of positive change.
-      </p>
+      <p className="text-lg md:text-xl text-gray-100 max-w-3xl font-medium leading-tight mb-10 mt-4 drop-shadow-md">
+  Join thousands of kind-hearted donors helping those in need across our communities. 
+  <span className="text-blue-400 font-semibold">Your support</span>, no matter the amount, 
+  brings <span className="text-purple-400 font-semibold">hope and real change </span> 
+  to people facing hardships every day.
+</p>
 
       <div className="flex flex-col sm:flex-row gap-4 justify-center">
 
         <Button 
           variant="gradient" 
           size="lg"
-          onClick={() => console.log("Navigate to /donate")} 
+          onClick={()=>  router.push("/login")} 
           className="shadow-xl"
         >
           <Heart size={20} className="mr-2 fill-white text-white" /> Start Donating

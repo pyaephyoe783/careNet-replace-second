@@ -32,9 +32,9 @@ const Footer = () => {
                         <h4 className="text-lg font-semibold mb-4 text-white">Quick Links</h4>
                         <ul className="space-y-3">
                             <li><Link href="/" className="text-gray-400 hover:text-white transition text-sm">Home</Link></li>
-                            <li><Link href="/campaigns" className="text-gray-400 hover:text-white transition text-sm">All Campaigns</Link></li>
-                            <li><Link href="/about" className="text-gray-400 hover:text-white transition text-sm">About Us</Link></li>
-                            <li><Link href="/contact" className="text-gray-400 hover:text-white transition text-sm">Contact</Link></li>
+                            <li><Link href="/categories" className="text-gray-400 hover:text-white transition text-sm">All Categories</Link></li>
+                            <li><Link href="#about" className="text-gray-400 hover:text-white transition text-sm">About Us</Link></li>
+                            <li><Link href="#contact" className="text-gray-400 hover:text-white transition text-sm">Contact</Link></li>
                         </ul>
                     </div>
 

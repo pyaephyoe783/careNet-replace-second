@@ -6,6 +6,7 @@ import Image from "next/image";
 import { CampaignResult } from "@/app/dto/common";
 import { getAllCampaignByCategory } from "@/app/client/anonymous/client";
 import Link from "next/link";
+import { Heart, TrendingUp, AlertTriangle } from "lucide-react"; // Icon များ ထပ်ထည့်ခြင်း
 
 const CategoryCampaignsPage = () => {
   const params = useParams();
@@ -22,25 +23,30 @@ const CategoryCampaignsPage = () => {
         const data = await getAllCampaignByCategory(categoryId);
         setCampaigns(data || []);
       } catch (err) {
-        console.error(err);
         setError("Failed to load campaigns");
       } finally {
         setLoading(false);
       }
     };
 
-    fetchCampaigns();
+    if (categoryId) {
+        fetchCampaigns();
+    }
   }, [categoryId]);
 
-  if (loading) return <p className="text-center mt-10">Loading...</p>;
-  if (error) return <p className="text-red-600 text-center mt-10">{error}</p>;
+  if (loading) return <p className="text-center mt-10 p-10 text-lg font-medium text-blue-600">Campaigns are loading...</p>;
+  if (error) return <p className="text-red-600 text-center mt-10 p-10 text-lg font-medium">⚠️ Error: {error}</p>;
   if (campaigns.length === 0)
     return (
-      <p className="text-center text-gray-500 mt-10">No campaigns found.</p>
+      <div className="p-10 text-center border-2 border-dashed border-gray-300 rounded-xl max-w-4xl mx-auto mt-10">
+        <p className="text-xl text-gray-500 font-semibold">
+            No campaigns found in this category. 😔
+        </p>
+      </div>
     );
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 p-6 max-w-7xl mx-auto">
       {campaigns.map((campaign) => {
         const progress =
           campaign.goalAmount > 0
@@ -49,71 +55,80 @@ const CategoryCampaignsPage = () => {
                 100
               )
             : 0;
+        
+        // Progress Bar အရောင်အတွက် Dynamic Color
+        const progressBarColor = progress >= 100 ? "bg-green-500" : "bg-blue-500";
+        const progressTextColor = progress >= 100 ? "text-green-600" : "text-blue-600";
 
         return (
+          // Card Container (ပိုမိုခေတ်မီသော Effect များ)
           <div
             key={campaign.id}
-            className="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden flex flex-col relative"
+            className="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col transform hover:scale-[1.02] relative border border-gray-100"
           >
             {/* Event Type Badge */}
             <span
-              className={`absolute top-3 left-3 text-white text-xs font-bold px-2 py-1 rounded-md z-10 ${
-                campaign.eventType === "URGENT" ? "bg-red-600" : "bg-green-600"
+              className={`absolute top-3 right-3 text-white text-xs font-bold px-3 py-1 rounded-full z-10 shadow-md flex items-center gap-1 ${
+                campaign.eventType === "URGENT" ? "bg-red-600 animate-pulse" : "bg-purple-600"
               }`}
             >
-              {campaign.eventType}
+                {campaign.eventType === "URGENT" ? <AlertTriangle size={14} /> : <TrendingUp size={14} />}
+                {campaign.eventType}
             </span>
 
             {/* Image */}
             {campaign.imageUrls && campaign.imageUrls.length > 0 ? (
-              <div className="relative w-full h-48">
+              <div className="relative w-full h-52">
                 <Image
-                  src={`http://10.36.219.214:8080${campaign.imageUrls[0]}`}
+                  src={`http://10.10.2.137:8080${campaign.imageUrls[0]}`}
                   alt={campaign.title}
                   fill
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                   unoptimized
                 />
               </div>
             ) : (
-              <div className="w-full h-48 bg-gray-200 flex items-center justify-center">
-                <span className="text-gray-400 text-4xl font-bold">
-                  {campaign.title.charAt(0).toUpperCase()}
-                </span>
+              <div className="w-full h-52 bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center">
+                <Heart size={60} className="text-gray-400 opacity-50" />
               </div>
             )}
 
             {/* Content */}
-            <div className="p-4 flex-1 flex flex-col justify-between">
+            <div className="p-5 flex-1 flex flex-col justify-between">
               <div>
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">
+                <h3 className="text-xl font-bold text-gray-800 mb-2 truncate">
                   {campaign.title}
                 </h3>
-                <p className="text-gray-600 text-sm mb-4 line-clamp-3">
+                <p className="text-gray-500 text-sm mb-4 line-clamp-3">
                   {campaign.shortDescription}
                 </p>
 
                 {/* Goal Progress */}
                 <div className="mb-4">
-                  <div className="flex justify-between text-sm font-medium text-gray-700 mb-1">
-                    <span>${campaign.currentAmount.toLocaleString()}</span>
-                    <span>${campaign.goalAmount.toLocaleString()}</span>
+                  <div className="flex justify-between text-sm font-semibold text-gray-700 mb-1">
+                    <span className={progressTextColor}>
+                        {progress.toFixed(0)}% Reached
+                    </span>
+                    <span>Goal: ${campaign.goalAmount.toLocaleString()}</span>
                   </div>
-                  <div className="w-full h-3 bg-gray-200 rounded-full">
+                  <div className="w-full h-2 bg-gray-200 rounded-full">
                     <div
-                      className="h-3 bg-blue-500 rounded-full transition-all duration-500"
+                      className={`h-2 ${progressBarColor} rounded-full transition-all duration-700`}
                       style={{ width: `${progress}%` }}
                     />
                   </div>
+                  <p className="text-xs text-gray-500 mt-1">
+                      Raised: ${campaign.currentAmount.toLocaleString()}
+                  </p>
                 </div>
               </div>
 
-              {/* Donate Button */}
+              {/* View/Donate Link (Button Effect ပိုကောင်းအောင်) */}
               <Link
-                href={`/donate/${campaign.id}`} // ✅ click → donate page
-                className="mt-2 w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg text-center inline-block transition-colors"
+                href={`/member/campaign/${campaign.id}`} 
+                className="mt-3 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl text-center inline-block transition-all duration-200 shadow-md hover:shadow-lg focus:ring-4 focus:ring-blue-300"
               >
-                Donate
+                View Campaign & Donate
               </Link>
             </div>
           </div>

@@ -5,6 +5,7 @@ import { CategoryResult } from "../dto/common";
 import { getAllCategories } from "../client/admin/admin";
 import Link from "next/link";
 import Image from "next/image";
+import Navigation from "@/components/Navigation/page";
 
 const Categories = () => {
   const [categories, setCategories] = useState<CategoryResult[]>([]);
@@ -34,6 +35,7 @@ const Categories = () => {
   }
 
   return (
+    
     <div className="container mx-auto px-4 py-12">
       <h2 className="text-3xl sm:text-4xl font-bold text-gray-800 text-center mb-12">
         Explore Campaign Categories
@@ -44,7 +46,7 @@ const Categories = () => {
           const linkHref = `/campaign/category/${category.id}`;
           const hasImage = !!category.imageUrl;
           const imageSrc = hasImage
-            ? `http://10.36.219.214:8080${category.imageUrl}`
+            ? `http://10.10.2.137:8080${category.imageUrl}`
             : "/default-category.png"; // fallback image
 
           return (
@@ -54,22 +56,26 @@ const Categories = () => {
               className="group block bg-white rounded-2xl shadow-md hover:shadow-xl border border-gray-100 hover:border-blue-400 transition-all duration-300 overflow-hidden"
             >
               <div className="relative w-full h-48 overflow-hidden">
-                {hasImage ? (
-                  <Image
-                    src={imageSrc}
-                    fill
-                    alt={category.name}
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    unoptimized
-                  />
-                ) : (
-                  <div className="flex items-center justify-center h-full bg-gray-100">
-                    <span className="text-4xl font-bold text-gray-400">
-                      {category.name.charAt(0).toUpperCase()}
-                    </span>
-                  </div>
-                )}
-              </div>
+  {category.imageUrl && typeof category.imageUrl === "string" && category.imageUrl.trim() !== "" ? (
+    <Image
+      src={
+        category.imageUrl.startsWith("http") 
+          ? category.imageUrl
+          : `/${category.imageUrl.replace(/^\/+/, "")}`
+      }
+      fill
+      alt={category.name || "Category Image"}
+      className="object-cover group-hover:scale-105 transition-transform duration-300"
+      unoptimized
+    />
+  ) : (
+    <div className="flex items-center justify-center h-full bg-gray-100">
+      <span className="text-4xl font-bold text-gray-400">
+        {category.name?.charAt(0).toUpperCase()}
+      </span>
+    </div>
+  )}
+</div>
 
               <div className="p-6 text-center">
                 <h3 className="text-lg font-semibold text-gray-800 group-hover:text-blue-600 transition-colors duration-300">

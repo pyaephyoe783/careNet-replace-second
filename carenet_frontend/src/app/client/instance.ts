@@ -8,16 +8,26 @@ import { refreshToken } from "./anonymous/client";
 // }
 
 
-export function anonymousClient() {
-    return axios.create({
-        baseURL: 'http://10.36.219.214:8080/anonymous',
-        timeout: 3000
-    })
-}
+// export function anonymousClient() {
+//     return axios.create({
+//         baseURL: 'http://192.168.1.33:8080/anonymous',
+//         timeout: 3000
+//     })
+// }
+
+export const anonymousClient = () => {
+  return axios.create({
+    baseURL: 'http://10.10.2.137:8080/anonymous',
+    timeout: 10000, // 10 seconds
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+};
 
 export function securedClient(): AxiosInstance {
   const instance = axios.create({
-    baseURL: "http://10.36.219.214:8080",
+    baseURL: "http://10.10.2.137:8080",
     timeout: 5000,
   });
 

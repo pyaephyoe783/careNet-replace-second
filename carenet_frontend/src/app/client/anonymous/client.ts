@@ -1,7 +1,8 @@
 
+
 import { ApiResponse } from "../../dto";
 import { anonymousClient, securedClient } from "../instance";
-import { AddressResult, AuthResult, CampaignResult, DonationForm, SignInForm, SignUpForm } from "../../dto/common";
+import { AddressResult, AuthResult, CampaignResult, DistrinctDto, DonationDetails, DonationForm, RegionDto, SignInForm, SignUpForm, ProfileResult, LedgerDto, ExpenseEntryForm, AdminForm, ExpenseEntryDto } from "../../dto/common";
 import { handleError } from "../../dto/errorhandler";
 
 
@@ -19,6 +20,15 @@ export async function signUpRequest(form: SignUpForm, profileImage?: File | null
     const response = await anonymousClient().post('/signup', formData).catch(handleError)
   return response;
 }
+
+export async function updateMyProfile(form: SignUpForm, profileImage?: File | null) {
+    const formData = new FormData();
+    formData.append("form", new Blob([JSON.stringify(form)], { type: "application/json" }));
+  if (profileImage) formData.append("profileImage", profileImage);
+    const response = await securedClient().patch('/member/details/edit', formData).catch(handleError)
+  return response;
+}
+
 
 export async function refreshToken(token: string):ApiResponse<AuthResult> {
     const response = await anonymousClient().post('/token/refresh', {token : token}).catch(handleError)
@@ -48,7 +58,7 @@ export async function getAllCampaignByCategory(categoryId: number):Promise<Campa
 
 export async function donateCampaign(form: DonationForm): Promise<any> {
     const response = await securedClient()
-        .post(`/member/donation`, form)  // ✅ just send the form directly
+        .post(`/member/donation`, form)  
         .catch(handleError);
 
     return response?.data;
@@ -113,17 +123,95 @@ export async function getDonationsRecived() {
     return response.data; 
 }
 
-// export async function getMyCreatedCampaigns() {
-//     const client = securedClient();
-//     const response = await client.get("/member/campaign");
-//     return response.data; 
+export async function getMyAllDonation(): Promise<DonationDetails[]> {
+  const client = securedClient();
+  const response = await client.get("/member/donation/allDonations");
+  return response.data;
+}
+
+export async function getMyCampignDetails(campaignId: number): Promise<CampaignResult> {
+    const client = securedClient();
+    const response = await client.get(`/member/campaign/details/${campaignId}`);
+    return response.data;
+}
+
+export async function getDestrictByTownship(townshipId: number): Promise<DistrinctDto[]> {
+  const maxRetries = 3;
+  let lastError;
+  
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    try {
+      console.log(`Attempt ${attempt} to fetch districts for township ${townshipId}`);
+      const response = await anonymousClient().get(`/address/district/${townshipId}`);
+      return response?.data || [];
+    } catch (error: any) {
+      lastError = error;
+      console.warn(`Attempt ${attempt} failed:`, error.message);
+      
+    
+      if (attempt < maxRetries) {
+        await new Promise(resolve => setTimeout(resolve, 1000 * attempt)); // 1s, 2s, 3s
+      }
+    }
+  }
+  
+  console.error("❌ getDestrictByTownship failed after all retries:", lastError);
+  return [];
+}
+
+export async function getRegionByDestrict(districtId: number): Promise<RegionDto | null> {
+  try {
+    const response = await anonymousClient().get(`/address/region/${districtId}`);
+    return response?.data || null;
+  } catch (error) {
+    console.error("❌ getRegionByDestrict error:", error);
+    return null;
+  }
+}
+
+
+export async function getMyProfile(): Promise<ProfileResult> {
+  const client = securedClient();
+  const response = await client.get("/member/details");
+  return response.data;
+}
+
+
+export async function getLedgerByCampaignId(campaignId: number): Promise<LedgerDto> {
+  const client = securedClient();
+  const response = await client.get(`/member/entry/${campaignId}`);
+  return response.data;
+}
+
+// export async function createLedger(campaignId: number): Promise<LedgerDto> {
+//   const client = securedClient();
+//   const response = await client.post(`/member/entry`);
+//   return response.data;
 // }
 
+export async function createLedgerEntry(entryForm : ExpenseEntryForm) {
+    const client = securedClient();
+    await client.post(`/member/entry`, entryForm)
+} 
+
+export async function getExpenseEntryDto(campaignId: number): Promise<ExpenseEntryDto[]> {
+  const client = securedClient();
+  const response = await client.get(`/member/entry/entryList/${campaignId}`);
+  return response.data;
+}
 
 
-// export async function getAllCategories():Promise<CategoryResult[]> {
-//     const client = anonymousClient();
-//     const response = await client.get("/category");
-//  c   return response.data; // returns { data: Campaign[] }
-// }
+export async function AdminRequesttForm (adminForm : AdminForm) {
+    const client = securedClient();
+    const response = await client.post(`/member/adminReport`, adminForm);
+    return response.data;
+}   
+
+
+
+
+
+
+
+
 
