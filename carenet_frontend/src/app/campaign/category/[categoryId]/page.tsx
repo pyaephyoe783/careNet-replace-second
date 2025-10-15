@@ -6,7 +6,7 @@ import Image from "next/image";
 import { CampaignResult } from "@/app/dto/common";
 import { getAllCampaignByCategory } from "@/app/client/anonymous/client";
 import Link from "next/link";
-import { Heart, TrendingUp, AlertTriangle } from "lucide-react"; // Icon များ ထပ်ထည့်ခြင်း
+import { Heart, TrendingUp, AlertTriangle } from "lucide-react"; 
 
 const CategoryCampaignsPage = () => {
   const params = useParams();
@@ -56,17 +56,14 @@ const CategoryCampaignsPage = () => {
               )
             : 0;
         
-        // Progress Bar အရောင်အတွက် Dynamic Color
         const progressBarColor = progress >= 100 ? "bg-green-500" : "bg-blue-500";
         const progressTextColor = progress >= 100 ? "text-green-600" : "text-blue-600";
 
         return (
-          // Card Container (ပိုမိုခေတ်မီသော Effect များ)
           <div
             key={campaign.id}
             className="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col transform hover:scale-[1.02] relative border border-gray-100"
           >
-            {/* Event Type Badge */}
             <span
               className={`absolute top-3 right-3 text-white text-xs font-bold px-3 py-1 rounded-full z-10 shadow-md flex items-center gap-1 ${
                 campaign.eventType === "URGENT" ? "bg-red-600 animate-pulse" : "bg-purple-600"
@@ -76,11 +73,11 @@ const CategoryCampaignsPage = () => {
                 {campaign.eventType}
             </span>
 
-            {/* Image */}
             {campaign.imageUrls && campaign.imageUrls.length > 0 ? (
               <div className="relative w-full h-52">
                 <Image
-                  src={`http://10.10.2.137:8080${campaign.imageUrls[0]}`}
+                  // src={`http://10.10.2.137:8080${campaign.imageUrls[0]}`}
+                  src={`http://localhost:8080${campaign.imageUrls[0]}`}
                   alt={campaign.title}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -93,7 +90,6 @@ const CategoryCampaignsPage = () => {
               </div>
             )}
 
-            {/* Content */}
             <div className="p-5 flex-1 flex flex-col justify-between">
               <div>
                 <h3 className="text-xl font-bold text-gray-800 mb-2 truncate">
@@ -103,7 +99,6 @@ const CategoryCampaignsPage = () => {
                   {campaign.shortDescription}
                 </p>
 
-                {/* Goal Progress */}
                 <div className="mb-4">
                   <div className="flex justify-between text-sm font-semibold text-gray-700 mb-1">
                     <span className={progressTextColor}>
@@ -123,7 +118,6 @@ const CategoryCampaignsPage = () => {
                 </div>
               </div>
 
-              {/* View/Donate Link (Button Effect ပိုကောင်းအောင်) */}
               <Link
                 href={`/member/campaign/${campaign.id}`} 
                 className="mt-3 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl text-center inline-block transition-all duration-200 shadow-md hover:shadow-lg focus:ring-4 focus:ring-blue-300"

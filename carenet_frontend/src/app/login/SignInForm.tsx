@@ -45,7 +45,6 @@ export default function SignInPage() {
     <div className="min-h-screen flex items-center justify-center p-4 md:p-8 bg-gradient-to-br from-blue-50 via-white to-purple-50">
       <div className="max-w-6xl w-full flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
         
-        {/* Left Section - Brand & Image */}
         <div className="flex-1 flex flex-col items-center lg:items-start text-center lg:text-left">
           <div ref={imageRef} className="w-full max-w-2xl">
             <div className="relative">
@@ -57,7 +56,6 @@ export default function SignInPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-3xl"></div>
               
-              {/* Floating Brand Card */}
               <div className="absolute bottom-8 left-8 right-8 bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-2xl transform hover:scale-105 transition-transform duration-300">
                 <div className="flex items-center justify-center lg:justify-start gap-3 mb-3">
                   <div className="relative">
@@ -76,7 +74,6 @@ export default function SignInPage() {
             </div>
           </div>
 
-          {/* Features List */}
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-2xl">
             <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-4 shadow-lg border border-blue-100">
               <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center mb-2">
@@ -102,11 +99,9 @@ export default function SignInPage() {
           </div>
         </div>
 
-        {/* Right Section - Login Form */}
         <div className="flex-1 max-w-md w-full">
           <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-gray-100/50 overflow-hidden transform hover:shadow-3xl transition-all duration-500">
             
-            {/* Form Header */}
             <div className="bg-gradient-to-r from-blue-600 to-purple-600 p-8 text-center">
               <h2 className="text-3xl font-bold text-white mb-2">
                 Welcome Back
@@ -116,7 +111,6 @@ export default function SignInPage() {
               </p>
             </div>
 
-            {/* Form Content */}
             <div className="p-8">
               {loginError && (
                 <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-2xl text-red-700 text-sm flex items-center gap-2 animate-shake">
@@ -128,7 +122,6 @@ export default function SignInPage() {
               )}
 
               <form onSubmit={handleSubmit(signIn)} className="space-y-6">
-                {/* Email Field */}
                 <div className="space-y-2">
                   <label className="text-sm font-semibold text-gray-700">
                     Email Address
@@ -155,7 +148,6 @@ export default function SignInPage() {
                   )}
                 </div>
 
-                {/* Password Field */}
                 <div className="space-y-2">
                   <label className="text-sm font-semibold text-gray-700">
                     Password
@@ -168,7 +160,7 @@ export default function SignInPage() {
                       {...register("password", { 
                         required: "Password is required",
                         minLength: {
-                          value: 6,
+                          value: 3,
                           message: "Password must be at least 6 characters"
                         }
                       })}
@@ -189,7 +181,6 @@ export default function SignInPage() {
                   )}
                 </div>
 
-                {/* Remember Me & Forgot Password */}
                 <div className="flex items-center justify-between">
                   <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
                     <input type="checkbox" className="rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
@@ -200,7 +191,6 @@ export default function SignInPage() {
                   </Link>
                 </div>
 
-                {/* Submit Button */}
                 <button
                   type="submit"
                   disabled={isSubmitting}
@@ -220,14 +210,12 @@ export default function SignInPage() {
                 </button>
               </form>
 
-              {/* Divider */}
               <div className="my-8 flex items-center">
                 <div className="flex-1 border-t border-gray-200"></div>
                 <span className="px-4 text-sm text-gray-500">or</span>
                 <div className="flex-1 border-t border-gray-200"></div>
               </div>
 
-              {/* Sign Up Link */}
               <div className="text-center">
                 <p className="text-gray-600">
                   Don't have an account?{" "}
@@ -241,7 +229,6 @@ export default function SignInPage() {
               </div>
             </div>
 
-            {/* Form Footer */}
             <div className="bg-gray-50/50 border-t border-gray-100 p-4 text-center">
               <p className="text-xs text-gray-500">
                 By signing in, you agree to our{" "}

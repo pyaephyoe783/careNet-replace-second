@@ -1,9 +1,8 @@
-'use client'; // 🔑 useState သုံးမှာမို့ Client Component ဖြစ်ရပါမယ်
+'use client';
 
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, HelpCircle } from 'lucide-react';
 
-// 🔑 မေးခွန်း/အဖြေ Data
 const faqData = [
     {
         q: "How quickly are donations transferred to the campaigns?",
@@ -24,7 +23,6 @@ const faqData = [
 ];
 
 
-// 🔑 FAQ Item အတွက် Component
 const FaqItem = ({ question, answer, isOpen, onClick }: { question: string, answer: string, isOpen: boolean, onClick: () => void }) => {
     return (
         <div className="border-b border-gray-200">
@@ -45,12 +43,9 @@ const FaqItem = ({ question, answer, isOpen, onClick }: { question: string, answ
 };
 
 const FaqSection = () => {
-    // 🔑 လက်ရှိဖွင့်ထားသော မေးခွန်း၏ Index ကို မှတ်ထားသည်
     const [openIndex, setOpenIndex] = useState<number | null>(null);
 
     const handleToggle = (index: number) => {
-        // အကယ်၍ နှိပ်လိုက်တဲ့ မေးခွန်းက လက်ရှိဖွင့်ထားတဲ့ မေးခွန်းဆိုရင် ပိတ်မယ် (null ပြန်ပေး)
-        // မဟုတ်ရင်တော့ နှိပ်လိုက်တဲ့ မေးခွန်းကို ဖွင့်မယ်
         setOpenIndex(openIndex === index ? null : index);
     };
 

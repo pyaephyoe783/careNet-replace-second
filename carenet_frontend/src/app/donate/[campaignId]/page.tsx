@@ -26,7 +26,7 @@ const DonateFormPage = () => {
       alert("✅ Donation successful!");
       setAmount(0);
       setMessage("");
-      router.back(); // Go back to the previous page
+      router.back();
     } catch (err) {
       console.error(err);
       alert("❌ Donation failed");

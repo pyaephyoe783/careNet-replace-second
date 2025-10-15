@@ -27,7 +27,6 @@ export default function SignUpForm(): JSX.Element {
   const [selectedDistrict, setSelectedDistrict] = useState<number | null>(null);
   const [selectedTownship, setSelectedTownship] = useState<number | null>(null);
 
-  // Fetch regions
   const fetchRegions = useCallback(async () => {
     try {
       const result = await getAllRegions();
@@ -42,7 +41,6 @@ export default function SignUpForm(): JSX.Element {
     fetchRegions();
   }, [fetchRegions]);
 
-  // Fetch districts
   useEffect(() => {
     if (selectedRegion === null) {
       setDistricts([]);
@@ -66,7 +64,6 @@ export default function SignUpForm(): JSX.Element {
     fetchDistricts();
   }, [selectedRegion]);
 
-  // Fetch townships
   useEffect(() => {
     if (selectedDistrict === null) {
       setTownships([]);
@@ -86,7 +83,6 @@ export default function SignUpForm(): JSX.Element {
     fetchTownships();
   }, [selectedDistrict]);
 
-  // Handle profile image change
   const handleProfileImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -99,7 +95,6 @@ export default function SignUpForm(): JSX.Element {
     }
   };
 
-  // Handle submit
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
@@ -155,7 +150,6 @@ export default function SignUpForm(): JSX.Element {
       <div className="max-w-4xl w-full">
         <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-gray-100/50 overflow-hidden">
           
-          {/* Header Section */}
           <div className="bg-gradient-to-r from-blue-600 to-purple-600 p-8 text-center">
             <div className="flex items-center justify-center gap-3 mb-4">
               <div className="relative">
@@ -189,7 +183,6 @@ export default function SignUpForm(): JSX.Element {
             )}
 
             <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Profile Image Upload */}
               <div className="flex justify-center">
                 <div className="relative">
                   <div className="w-24 h-24 rounded-2xl border-4 border-white shadow-lg bg-gradient-to-r from-blue-100 to-purple-100 flex items-center justify-center overflow-hidden">
@@ -213,7 +206,6 @@ export default function SignUpForm(): JSX.Element {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Name Field */}
                 <div className="space-y-2">
                   <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
                     <User size={16} className="text-blue-600" />
@@ -229,7 +221,6 @@ export default function SignUpForm(): JSX.Element {
                   />
                 </div>
 
-                {/* Email Field */}
                 <div className="space-y-2">
                   <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
                     <Mail size={16} className="text-blue-600" />
@@ -245,7 +236,6 @@ export default function SignUpForm(): JSX.Element {
                   />
                 </div>
 
-                {/* Password Field */}
                 <div className="space-y-2">
                   <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
                     <Lock size={16} className="text-blue-600" />
@@ -270,7 +260,6 @@ export default function SignUpForm(): JSX.Element {
                   </div>
                 </div>
 
-                {/* Phone Field */}
                 <div className="space-y-2">
                   <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
                     <Phone size={16} className="text-blue-600" />
@@ -286,7 +275,6 @@ export default function SignUpForm(): JSX.Element {
                 </div>
               </div>
 
-              {/* Address Field */}
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
                   <MapPin size={16} className="text-blue-600" />
@@ -302,7 +290,6 @@ export default function SignUpForm(): JSX.Element {
                 />
               </div>
 
-              {/* Location Selection */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="space-y-2">
                   <label className="text-sm font-semibold text-gray-700">Region</label>
@@ -346,7 +333,6 @@ export default function SignUpForm(): JSX.Element {
                 </div>
               </div>
 
-              {/* Submit Button */}
               <button 
                 type="submit" 
                 disabled={isLoading}
@@ -366,7 +352,6 @@ export default function SignUpForm(): JSX.Element {
               </button>
             </form>
 
-            {/* Login Link */}
             <div className="mt-8 text-center">
               <p className="text-gray-600">
                 Already have an account?{" "}
@@ -380,7 +365,6 @@ export default function SignUpForm(): JSX.Element {
             </div>
           </div>
 
-          {/* Footer */}
           <div className="bg-gray-50/50 border-t border-gray-100 p-4 text-center">
             <p className="text-xs text-gray-500">
               By creating an account, you agree to our{" "}

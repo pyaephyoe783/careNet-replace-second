@@ -1,4 +1,3 @@
-// 📂 app/member/donations/page.tsx (Final page file)
 
 import React from "react";
 import DonationsListContainer from "./DonationsListContainer";
@@ -10,7 +9,6 @@ export default function MyDonationsPage() {
         My Donation History 🧾
       </h1>
       
-      {/* Container Component ကို ခေါ်ယူခြင်း */}
       <DonationsListContainer />
     </div>
   );

@@ -17,16 +17,12 @@ export const authStore = create(
       clearAuth: () => set({ auth: undefined }),
     }),
     {
-      name: "com.talent.donationcenter.auth", // clearer key name
+      name: "com.talent.donationcenter.auth", 
       storage: createJSONStorage(() => localStorage),
     }
   )
 )
 
-/**
- * Get the current user's email.
- * Throws an error if not authenticated.
- */
 export function userEmail(): string {
   const { auth } = authStore.getState()
 
@@ -37,10 +33,6 @@ export function userEmail(): string {
   return auth.email
 }
 
-/**
- * Get the current user's role.
- * Returns undefined if not logged in.
- */
 export function userRole(): string | undefined {
   return authStore.getState().auth?.role
 }

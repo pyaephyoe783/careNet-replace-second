@@ -51,7 +51,6 @@ const MonthlyGoalCard: React.FC<MonthlyGoalCardProps> = ({ raised, goal }) => {
     fetchDonations();
   }, []);
 
-  // Filter donations by time range
   const getFilteredDonations = () => {
     const now = new Date();
     const filtered = donations.filter(donation => {
@@ -73,13 +72,11 @@ const MonthlyGoalCard: React.FC<MonthlyGoalCardProps> = ({ raised, goal }) => {
     return filtered;
   };
 
-  // Calculate statistics
   const filteredDonations = getFilteredDonations();
   const totalRaised = filteredDonations.reduce((sum, donation) => sum + donation.amount, 0);
   const donationsCount = filteredDonations.length;
   const averageDonation = donationsCount > 0 ? totalRaised / donationsCount : 0;
 
-  // Prepare data for charts
   const categoryData = filteredDonations.reduce((acc, donation) => {
     acc[donation.categoryName] = (acc[donation.categoryName] || 0) + donation.amount;
     return acc;
@@ -90,7 +87,6 @@ const MonthlyGoalCard: React.FC<MonthlyGoalCardProps> = ({ raised, goal }) => {
     return acc;
   }, {} as Record<string, number>);
 
-  // Weekly/Monthly trend data
   const getTrendData = () => {
     const trendData: Record<string, number> = {};
     
@@ -114,7 +110,6 @@ const MonthlyGoalCard: React.FC<MonthlyGoalCardProps> = ({ raised, goal }) => {
 
   const trendData = getTrendData();
 
-  // Simple bar chart component
   const SimpleBarChart = ({ data, title, color = 'bg-blue-500' }: { data: Record<string, number>, title: string, color?: string }) => {
     const maxValue = Math.max(...Object.values(data));
     
@@ -144,7 +139,6 @@ const MonthlyGoalCard: React.FC<MonthlyGoalCardProps> = ({ raised, goal }) => {
     );
   };
 
-  // Simple line chart component for trends
   const SimpleLineChart = ({ data, title }: { data: Record<string, number>, title: string }) => {
     const values = Object.values(data);
     const maxValue = Math.max(...values);
@@ -187,51 +181,7 @@ const MonthlyGoalCard: React.FC<MonthlyGoalCardProps> = ({ raised, goal }) => {
 
   return (
     <div className="space-y-6">
-      {/* Main Goal Card */}
-      {/* <div className="bg-gradient-to-r from-blue-500 to-purple-600 p-6 rounded-2xl shadow-lg text-white">
-        <h2 className="text-2xl font-bold mb-4">Monthly Fundraising Goal</h2>
-        <div className="flex justify-between items-center mb-4">
-          <div>
-            <p className="text-blue-100">Raised This Month</p>
-            <p className="text-3xl font-bold">${raised.toLocaleString()}</p>
-          </div>
-          <div className="text-right">
-            <p className="text-blue-100">Monthly Goal</p>
-            <p className="text-3xl font-bold">${goal.toLocaleString()}</p>
-          </div>
-        </div>
-        <div className="w-full bg-blue-400 bg-opacity-50 rounded-full h-6 mb-2">
-          <div
-            className="bg-white h-6 rounded-full transition-all duration-1000 ease-out"
-            style={{ width: `${percentage}%` }}
-          />
-        </div>
-        <div className="flex justify-between text-sm">
-          <span>{percentage.toFixed(1)}% Achieved</span>
-          <span>${(goal - raised).toLocaleString()} to go</span>
-        </div>
-      </div> */}
 
-      {/* Time Range Selector */}
-      {/* <div className="bg-white p-4 rounded-lg shadow">
-        <div className="flex space-x-2">
-          {(['week', 'month', 'year'] as const).map((range) => (
-            <button
-              key={range}
-              onClick={() => setTimeRange(range)}
-              className={`px-4 py-2 rounded-lg font-medium transition-all ${
-                timeRange === range
-                  ? 'bg-blue-500 text-white shadow-md'
-                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-              }`}
-            >
-              {range.charAt(0).toUpperCase() + range.slice(1)}
-            </button>
-          ))}
-        </div>
-      </div> */}
-
-      {/* Statistics Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-white p-4 rounded-lg shadow text-center">
           <div className="text-2xl font-bold text-green-600">${totalRaised.toLocaleString()}</div>
@@ -249,13 +199,6 @@ const MonthlyGoalCard: React.FC<MonthlyGoalCardProps> = ({ raised, goal }) => {
 
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* {Object.keys(trendData).length > 0 && (
-          <SimpleLineChart 
-            data={trendData} 
-            title={`Donation Trends - ${timeRange.charAt(0).toUpperCase() + timeRange.slice(1)}`}
-          />
-        )} */}
-
  
         {Object.keys(categoryData).length > 0 && (
           <SimpleBarChart 
@@ -275,7 +218,6 @@ const MonthlyGoalCard: React.FC<MonthlyGoalCardProps> = ({ raised, goal }) => {
         )}
       </div>
 
-      {/* Recent Donations */}
       {filteredDonations.length > 0 && (
         <div className="bg-white p-6 rounded-lg shadow">
           <h3 className="text-lg font-semibold mb-4">Recent Donations</h3>

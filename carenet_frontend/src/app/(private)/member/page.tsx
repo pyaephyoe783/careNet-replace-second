@@ -6,13 +6,10 @@ import Navigation from "../../../components/Navigation/page";
 import CampaignList from "./campaign/CampaignList";
 import DashboardPage from "./dashboard/DashboardPage";
 
-// import CategorySelector from "@/components/Campaign/CategorySelector";
-
 export default function Home() {
   return (
     <div>
       <DashboardPage />
-      {/* <HeroSection /> */}
       <CampaignList />
     </div>
   );

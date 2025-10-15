@@ -7,7 +7,7 @@ import { AddressResult, CategoryResult } from "@/app/dto/common";
 import { userEmail } from "@/app/store/auth-result.store";
 import React, { useEffect, useState, useCallback } from "react";
 import { useForm } from "react-hook-form";
-import { useRouter } from "next/navigation"; // ✅ Import router
+import { useRouter } from "next/navigation";
 
 interface CreateCampaignForm {
   title: string;
@@ -27,7 +27,7 @@ interface CreateCampaignForm {
 }
 
 export default function CampaignCreateForm() {
-  const router = useRouter(); // ✅ initialize router
+  const router = useRouter(); 
   const { register, handleSubmit, watch, setValue, formState: { errors, isSubmitting } } = useForm<CreateCampaignForm>();
 
   const [categories, setCategories] = useState<CategoryResult[]>([]);
@@ -41,7 +41,6 @@ export default function CampaignCreateForm() {
 
   const isOrganization = watch("isOrganization");
 
-  // Load categories
   const fetchCategories = useCallback(async () => {
     try {
       const result = await getAllCategories();
@@ -52,7 +51,6 @@ export default function CampaignCreateForm() {
     }
   }, []);
 
-  // Load regions
   const fetchRegions = useCallback(async () => {
     try {
       const result = await getAllRegions();
@@ -68,7 +66,6 @@ export default function CampaignCreateForm() {
     fetchRegions();
   }, [fetchCategories, fetchRegions]);
 
-  // Load districts
   useEffect(() => {
     if (!selectedRegion) {
       setDistricts([]);
@@ -89,7 +86,6 @@ export default function CampaignCreateForm() {
     fetchDistricts();
   }, [selectedRegion]);
 
-  // Load townships
   useEffect(() => {
     if (!selectedDistrict) {
       setTownships([]);
@@ -108,7 +104,6 @@ export default function CampaignCreateForm() {
     fetchTownships();
   }, [selectedDistrict]);
 
-  // ✅ Submit
   const onSubmit = async (data: CreateCampaignForm) => {
     if (!selectedTownship) {
       alert("Please select a township.");
@@ -160,18 +155,15 @@ export default function CampaignCreateForm() {
       {error && <p className="p-3 mb-4 text-sm text-red-700 bg-red-100 rounded-lg">{error}</p>}
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-        {/* Basic Info */}
         <input type="text" placeholder="Title" {...register("title", { required: true })} className="w-full p-3 border rounded-lg" />
         <input type="text" placeholder="Short Description" {...register("shortDescription", { required: true })} className="w-full p-3 border rounded-lg" />
         <textarea placeholder="Content" rows={4} {...register("content", { required: true })} className="w-full p-3 border rounded-lg" />
 
-        {/* Goal + Duration */}
         <div className="grid grid-cols-2 gap-4">
           <input type="number" placeholder="Goal Amount" {...register("goalAmount", { required: true, valueAsNumber: true })} className="w-full p-3 border rounded-lg" />
           <input type="number" placeholder="Duration (Days)" {...register("durationInDays", { required: true, valueAsNumber: true })} className="w-full p-3 border rounded-lg" />
         </div>
 
-        {/* Type of Campaign */}
         <div className="flex items-center gap-3">
           <input type="checkbox" {...register("isOrganization")} id="isOrg" />
           <label htmlFor="isOrg" className="text-gray-700">Is this an Organization Campaign?</label>
@@ -181,13 +173,11 @@ export default function CampaignCreateForm() {
           <input type="text" placeholder="Organization Name" {...register("organizationName", { required: true })} className="w-full p-3 border rounded-lg" />
         )}
 
-        {/* Contact Info */}
         <input type="text" placeholder="Address" {...register("address", { required: true })} className="w-full p-3 border rounded-lg" />
         <input type="tel" placeholder="Phone" {...register("phone", { required: true })} className="w-full p-3 border rounded-lg" />
         <input type="email" placeholder="Email" {...register("email", { required: true })} className="w-full p-3 border rounded-lg" />
         <input type="text" placeholder="Request to" {...register("requestMessage", { required: true })} className="w-full p-3 border rounded-lg" />
 
-        {/* Region → District → Township */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <select value={selectedRegion ?? ""} onChange={e => setSelectedRegion(Number(e.target.value) || null)} required className="w-full p-3 border rounded-lg">
             <option value="">Select Region</option>
@@ -205,7 +195,6 @@ export default function CampaignCreateForm() {
           </select>
         </div>
 
-        {/* Categories */}
         <div>
           <label className="block mb-2 text-sm font-medium text-gray-700">Categories</label>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
@@ -218,13 +207,11 @@ export default function CampaignCreateForm() {
           </div>
         </div>
 
-        {/* Event Type */}
         <select {...register("eventType", { required: true })} className="w-full p-3 border rounded-lg">
           <option value="NORMAL">Normal</option>
           <option value="URGENT">Urgent</option>
         </select>
 
-        {/* Photos */}
         <div>
           <label className="block mb-1">Upload Photos</label>
           <input

@@ -1,5 +1,3 @@
-// 📂 app/admin/ledger/LedgerEntryForm.tsx (Simplified for Campaign Manager Use)
-
 "use client";
 
 import React from "react";
@@ -12,7 +10,6 @@ interface LedgerEntryFormInputs {
   remarks: string; 
 }
 
-// ✅ campaignId ကို Prop အနေနဲ့ လက်ခံရန်
 interface Props {
     campaignId: number; 
 }
@@ -27,23 +24,18 @@ export default function LedgerEntryForm({ campaignId }: Props) {
 
   const onSubmit: SubmitHandler<LedgerEntryFormInputs> = async (data) => {
     try {
-      // ⚠️ ဤနေရာတွင် Admin/Member API ကို ခေါ်ဆိုပြီး Ledger တွင် မှတ်တမ်းတင်ပါမည်။
       console.log("Submitting Ledger Entry for Campaign:", campaignId, data);
       
       const ledgerData = {
           ...data,
-          campaignId: campaignId, // Prop မှ ရသော ID ကို ထည့်သွင်း
-          // provider: 'MANUAL_ENTRY' or similar
+          campaignId: campaignId, 
       };
       
-      // await adminLedgerEntryRequest(ledgerData); 
-
-      await new Promise(resolve => setTimeout(resolve, 1500)); // Demo delay
+      await new Promise(resolve => setTimeout(resolve, 1500)); 
       
       alert(`Manual Ledger Entry Saved for Campaign ${campaignId}! Amount: ${data.amount.toLocaleString()} MMK`);
       reset(); 
       
-      // Successfully recorded လို့ ယူဆပြီး list refresh လုပ်ရန်
       window.location.reload(); 
       
     } catch (error) {
@@ -60,7 +52,6 @@ export default function LedgerEntryForm({ campaignId }: Props) {
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         
-        {/* Date Input */}
         <div>
           <label htmlFor="date" className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-1">
             <Calendar size={18} /> Donation Date
@@ -77,7 +68,6 @@ export default function LedgerEntryForm({ campaignId }: Props) {
           )}
         </div>
 
-        {/* Amount Input */}
         <div>
           <label htmlFor="amount" className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-1">
             <DollarSign size={18} /> Amount (MMK)
@@ -99,7 +89,6 @@ export default function LedgerEntryForm({ campaignId }: Props) {
           )}
         </div>
         
-        {/* Remarks Input */}
         <div>
           <label htmlFor="remarks" className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-1">
             <MessageSquare size={18} /> Remarks / Source
@@ -116,7 +105,6 @@ export default function LedgerEntryForm({ campaignId }: Props) {
           )}
         </div>
 
-        {/* Submit Button */}
         <button
           type="submit"
           disabled={isSubmitting}

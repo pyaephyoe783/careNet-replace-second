@@ -1,5 +1,3 @@
-// 📂 app/member/campaigns/CampaignListContainer.tsx
-
 "use client";
 import React, { useEffect, useState } from "react";
 import { CampaignResult } from "@/app/dto/common";
@@ -86,7 +84,6 @@ export default function CampaignListContainer() {
     fetchCampaigns();
   }, []);
 
-  // Header Stats Component
   const HeaderStats = () => (
     <div className="bg-white rounded-2xl shadow-lg p-6 mb-8">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
@@ -134,16 +131,12 @@ export default function CampaignListContainer() {
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         
-        {/* Header with Stats */}
         <HeaderStats />
 
-        {/* Empty State */}
         {campaigns.length === 0 && <EmptyState />}
 
-        {/* Campaigns Grid */}
         {campaigns.length > 0 && (
           <div className="space-y-6">
-            {/* Mobile View - Stacked Cards */}
             <div className="block md:hidden space-y-4">
               {campaigns.map((campaign) => (
                 <div key={campaign.id} className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300">
@@ -152,7 +145,6 @@ export default function CampaignListContainer() {
               ))}
             </div>
 
-            {/* Tablet and Desktop View - Grid */}
             <div className="hidden md:block">
               <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
                 {campaigns.map((campaign) => (
@@ -168,7 +160,6 @@ export default function CampaignListContainer() {
 
             
 
-            {/* Footer Stats */}
             <div className="bg-white rounded-2xl shadow-lg p-6 mt-8">
               <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
                 <div>

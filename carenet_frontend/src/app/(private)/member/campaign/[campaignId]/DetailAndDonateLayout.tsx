@@ -1,5 +1,3 @@
-// 📂 app/campaign/[campaignId]/DetailAndDonateLayout.tsx
-
 "use client";
 import React from "react";
 import Image from "next/image";
@@ -20,16 +18,13 @@ export default function DetailAndDonateLayout({ campaign }: Props) {
         <div className="max-w-7xl mx-auto p-6">
             <div className="flex flex-col lg:flex-row gap-8">
                 
-                {/* 1. Campaign Details Area (70% Width on Large Screens) */}
                 <div className="lg:w-7/12 xl:w-8/12 space-y-8">
                     
-                    {/* Header Section */}
                     <div className="bg-white p-6 rounded-2xl shadow-xl border border-gray-100">
                         <h1 className="text-4xl font-extrabold text-gray-900 mb-3">{campaign.title}</h1>
                         <p className="text-xl text-gray-600 font-medium">{campaign.shortDescription}</p>
                     </div>
 
-                    {/* Main Image */}
                     {campaign.imageUrls && campaign.imageUrls.length > 0 && (
                         <div className="relative w-full h-[500px] rounded-2xl overflow-hidden shadow-2xl">
                             <Image
@@ -42,7 +37,6 @@ export default function DetailAndDonateLayout({ campaign }: Props) {
                         </div>
                     )}
 
-                    {/* Progress and Summary */}
                     <div className="bg-white p-6 rounded-2xl shadow-xl border border-gray-100">
                         <h3 className="text-2xl font-bold text-gray-800 mb-4">Funding Progress</h3>
                         <div className="mb-4">

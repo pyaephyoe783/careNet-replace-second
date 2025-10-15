@@ -17,23 +17,18 @@ import { Search, PlusCircle, DollarSign, List, Clock, Filter, AlertTriangle, Loa
  * @property {string} image
  */
 
-// Helper function to format currency (MMK is used for the example)
 const formatCurrency = (amount) => {
     return new Intl.NumberFormat('en-US', {
         style: 'currency',
-        currency: 'USD', // Using USD as a standard placeholder, change to MMK if needed
+        currency: 'USD', 
         minimumFractionDigits: 0,
     }).format(amount);
 };
 
-// --- MOCK API CALL SIMULATION ---
-// This function simulates fetching data from a backend endpoint.
 const fetchCampaigns = async () => {
     console.log("Fetching campaigns from backend...");
-    // Simulate a network delay
     await new Promise(resolve => setTimeout(resolve, 1500));
 
-    // Mock data structure returned by the API
     const apiResponse = [
         {
             id: 1,
@@ -73,14 +68,9 @@ const fetchCampaigns = async () => {
         },
     ];
 
-    // In a real application, you would use:
-    // const response = await fetch('/api/member/campaigns');
-    // if (!response.ok) throw new Error('Failed to fetch campaigns');
-    // return response.json();
 
-    return apiResponse; // Return mock data for demonstration
+    return apiResponse;
 };
-// --- END MOCK API CALL SIMULATION ---
 
 /**
  * Reusable Campaign Card Component for the Member's List
@@ -160,15 +150,12 @@ const MemberCampaignCard = ({ campaign }) => {
 };
 
 
-// Main Component for Campaign List Page
 const CampaignList = () => {
     const [campaigns, setCampaigns] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null);
     const [searchTerm, setSearchTerm] = useState('');
     const [filterStatus, setFilterStatus] = useState('All');
-
-    // Load data when component mounts
     useEffect(() => {
         const loadCampaigns = async () => {
             try {
@@ -186,7 +173,6 @@ const CampaignList = () => {
         loadCampaigns();
     }, []);
 
-    // Filter logic applied to the data in memory
     const filteredCampaigns = campaigns.filter(campaign => {
         const matchesSearch = campaign.title.toLowerCase().includes(searchTerm.toLowerCase());
         const matchesStatus = filterStatus === 'All' || campaign.status === filterStatus;
@@ -204,10 +190,8 @@ const CampaignList = () => {
                 </button>
             </div>
 
-            {/* Filter and Search Section */}
             <div className="bg-gray-800 p-4 rounded-xl shadow-inner mb-8">
                 <div className="flex flex-col md:flex-row gap-4">
-                    {/* Search Input */}
                     <div className="relative flex-1">
                         <Search size={20} className="absolute left-3 top-3 text-gray-400" />
                         <input
@@ -219,7 +203,6 @@ const CampaignList = () => {
                         />
                     </div>
                     
-                    {/* Status Filter */}
                     <div className="relative">
                         <Filter size={20} className="absolute left-3 top-3 text-gray-400 pointer-events-none" />
                         <select
@@ -238,7 +221,6 @@ const CampaignList = () => {
                 </div>
             </div>
 
-            {/* Content Area: Loading, Error, or Data */}
             {isLoading && (
                 <div className="text-center p-20 bg-gray-800 rounded-xl flex flex-col items-center justify-center">
                     <Loader size={32} className="text-indigo-400 animate-spin mb-4" />
@@ -255,7 +237,6 @@ const CampaignList = () => {
 
             {!isLoading && !error && (
                 <>
-                    {/* Campaign Cards Grid */}
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
                         {filteredCampaigns.length > 0 ? (
                             filteredCampaigns.map(campaign => (
@@ -268,7 +249,6 @@ const CampaignList = () => {
                         )}
                     </div>
 
-                    {/* Summary */}
                     <div className="mt-10 pt-4 border-t border-gray-700 text-center text-gray-500">
                         <p>Total Campaigns: {campaigns.length} | Filter Results: {filteredCampaigns.length}</p>
                     </div>

@@ -6,9 +6,7 @@ import HistorySection from './HistorySection';
 import PartnerSection from './PatrnerShip';
 import ImpactStats from './ImpactState';
 import FaqSection from './FaqSection';
-// import AboutHeader from './AboutHeader';
 
-// 🔑 Utility Components (ဒီဖိုင်ထဲမှာပဲ အလွယ်တကူ ထည့်ထားလိုက်ပါမယ်)
 const MissionCard = ({ icon: Icon, title, description }: { icon: any, title: string, description: string }) => (
     <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-100 flex flex-col items-start h-full hover:shadow-xl transition-shadow duration-300">
         <Icon size={36} className="text-blue-600 mb-4" />
@@ -19,7 +17,6 @@ const MissionCard = ({ icon: Icon, title, description }: { icon: any, title: str
 
 
 
-// 🔑 Sample Data
 const missions = [
     { icon: Target, title: "Mission", description: "To connect donors with verified, high-impact campaigns globally, ensuring maximum reach." },
     { icon: Handshake, title: "Transparency", description: "Utilizing open data and clear financial reports so every donor knows where their money goes." },
@@ -32,14 +29,8 @@ const AboutUsPage = () => {
   return (
     <div className="min-h-screen bg-gray-50">
         
-        {/* 1. Hero / Header Section */}
-{/* 
-           <AboutHeader /> */}
-   
-
         <main className="container mx-auto px-4 py-16" id="aboutus">
 
-            {/* 2. Mission & Values Cards Section */}
             <section className="mb-16">
                 <h2 className="text-4xl font-bold text-gray-800 text-center mb-10">Our Core Values</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -56,12 +47,10 @@ const AboutUsPage = () => {
             <PartnerSection />
             <ImpactStats />
             <FaqSection />
-            {/* 4. Contact/CTA Section (ပိုပြီး Real World ဆန်စေရန်) */}
             <section className="bg-white p-10 rounded-xl shadow-lg border border-gray-100" id="contact">
                 <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">Get In Touch</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     
-                    {/* Contact Info */}
                     <div className="space-y-4">
                         <p className="flex items-center gap-3 text-lg text-gray-600">
                             <Mail size={24} className="text-blue-500" />
@@ -87,7 +76,6 @@ const AboutUsPage = () => {
                             rows={4} 
                             className="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" 
                         />
-                        {/* 🔑 Button Component သုံးနိုင်ပါတယ် */}
                         <button className="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition duration-200">
                             Send Message
                         </button>

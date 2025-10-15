@@ -1,5 +1,3 @@
-// 📂 app/member/campaigns/CampaignListContainer.tsx
-
 "use client";
 import React, { useEffect, useState } from "react";
 import { CampaignResult } from "@/app/dto/common";
@@ -93,7 +91,6 @@ export default function CampaignListContainer() {
 
     return (
       <div className="bg-white rounded-2xl shadow-lg p-6 mb-8">
-        {/* Header Title */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
           <div>
             <h1 className="text-2xl md:text-3xl font-bold text-gray-900">My Campaigns</h1>
@@ -111,9 +108,7 @@ export default function CampaignListContainer() {
           </Link>
         </div>
 
-        {/* Campaign Stats + Ledger Box */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Campaign Summary Box */}
           <div className="border rounded-2xl p-5 bg-gradient-to-br from-indigo-50 to-white shadow-sm">
             <h2 className="text-lg font-semibold text-gray-800 mb-4">📦 Campaign Summary</h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
@@ -136,7 +131,6 @@ export default function CampaignListContainer() {
             </div>
           </div>
 
-          {/* Ledger Summary Box */}
           <div className="border rounded-2xl p-5 bg-gradient-to-br from-emerald-50 to-white shadow-sm flex flex-col justify-between">
             <div>
               <h2 className="text-lg font-semibold text-gray-800 mb-2">💰 Ledger Summary</h2>
@@ -186,7 +180,6 @@ export default function CampaignListContainer() {
     );
   };
 
-  // Main render logic
   if (loading) return <LoadingState />;
   if (error) return <ErrorState message={error} />;
   if (campaigns.length === 0) return <EmptyState />;

@@ -1,5 +1,3 @@
-// 📂 app/member/donations/DonationsList.tsx
-
 "use client";
 import React from "react";
 import { DonationDetails } from "@/app/dto/common"; 
@@ -50,7 +48,7 @@ export default function DonationsList({ donations }: { donations: DonationDetail
                   {new Date(d.donationDate).toLocaleDateString()}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-blue-600">
-                  {d.campaignName}
+                  {d.categoryName}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-blue-600">
                   {d.categoryName}

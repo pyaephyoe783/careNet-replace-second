@@ -1,6 +1,5 @@
 import Image from "next/image";
 
-// 🔑 Partner Logo များ၏ Data Array (ပုံ Path နှင့် နာမည်)
 const partnerLogos = [
     { src: "/logos/unicef.png", alt: "UNICEF", width: 110, height: 40 },
     { src: "/logos/redcross.png", alt: "Red Cross", width: 90, height: 40 },
@@ -17,11 +16,11 @@ const PartnerSection = () => (
             {partnerLogos.map((logo, index) => (
                 <Image 
                     key={index} 
-                    src={logo.src} // ✅ Public Path ကို သုံးခြင်း (ဥပမာ: /logos/unicef.svg)
+                    src={logo.src}
                     alt={logo.alt} 
                     width={logo.width} 
                     height={logo.height} 
-                    className="object-contain max-h-10 size-20" // 💡 Logo တွေရဲ့ အမြင့်ကို ထိန်းညှိဖို့
+                    className="object-contain max-h-10 size-20"
                 />
             ))}
         </div>

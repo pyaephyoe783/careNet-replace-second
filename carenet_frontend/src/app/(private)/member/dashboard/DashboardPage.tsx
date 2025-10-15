@@ -28,7 +28,6 @@ import MonthlyGoalCard from './MonthlyGoalCard';
 import RecentDonationsContainer from './RecentDonationContainer';
 import Link from 'next/link';
 
-// Types
 interface Donation {
   title: string;
   date: string;
@@ -54,7 +53,6 @@ const DashboardPage: React.FC = () => {
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Fetch API data
   const fetchDashboardData = async (isRefresh = false) => {
     if (isRefresh) {
       setRefreshing(true);
@@ -178,7 +176,6 @@ const DashboardPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-indigo-50">
-      {/* Header */}
       <div className="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-10">
         <div className="container mx-auto px-4 py-6">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
@@ -201,7 +198,6 @@ const DashboardPage: React.FC = () => {
       </div>
 
       <div className="container mx-auto px-4 py-8">
-        {/* Stats Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
           {statCardsData.map((card, idx) => (
             <div
@@ -223,11 +219,8 @@ const DashboardPage: React.FC = () => {
           ))}
         </div>
 
-        {/* Main Content Grid */}
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-          {/* Left Column - Recent Donations */}
           <div className="xl:col-span-2 space-y-8">
-            {/* Quick Stats */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-gray-200 shadow-lg">
                 <div className="flex items-center justify-between">
@@ -264,7 +257,6 @@ const DashboardPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Recent Donations Container */}
             <div className="bg-white/80 backdrop-blur-sm rounded-2xl border border-gray-200 shadow-lg overflow-hidden">
               <div className="p-6 border-b border-gray-200">
                 <div className="flex justify-between items-center">
@@ -281,7 +273,6 @@ const DashboardPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column - Monthly Goal */}
           <div className="xl:col-span-1">
             <div className="bg-white/80 backdrop-blur-sm rounded-2xl border border-gray-200 shadow-lg overflow-hidden">
               <div className="p-6 border-b border-gray-200">
@@ -295,11 +286,9 @@ const DashboardPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Additional Insights */}
           </div>
         </div>
 
-        {/* Bottom CTA */}
         <div className="mt-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 text-center text-white shadow-xl">
           <h2 className="text-2xl font-bold mb-2">Ready to make a bigger impact?</h2>
           <p className="text-blue-100 mb-6 max-w-2xl mx-auto">

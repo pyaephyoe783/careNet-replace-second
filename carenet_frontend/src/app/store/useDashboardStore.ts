@@ -67,7 +67,6 @@ export const useDashboardStore = create<DashboardStore>((set) => ({
   setError: (msg) => set({ error: msg }),
 }));
 
-// ✅ Add type export
 export type DashboardStoreType = ReturnType<typeof useDashboardStore>;
 
 export default useDashboardStore;

@@ -4,14 +4,11 @@ import { Heart, Facebook, Twitter, Instagram, Mail, Phone } from 'lucide-react';
 
 const Footer = () => {
     return (
-        // 📌 Footer ကို အနက်ရောင်နီးပါး (သို့မဟုတ်) နောက်ခံအရောင်နဲ့ ကွဲပြားအောင် သတ်မှတ်ခြင်း
         <footer className="bg-gray-800 text-white mt-16 pt-12">
             <div className="container mx-auto px-4">
                 
-                {/* 1. Main Grid Layout */}
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-8 border-b border-gray-700 pb-10">
 
-                    {/* 1.1. Logo & Mission Statement (Grid 2 နေရာ ယူပါ) */}
                     <div className="col-span-2 pr-8">
                         <div className="flex items-center gap-2 mb-4">
                             <Heart size={30} className="text-pink-500" />
@@ -27,7 +24,6 @@ const Footer = () => {
                         </div>
                     </div>
 
-                    {/* 1.2. Quick Links (General Nav) */}
                     <div>
                         <h4 className="text-lg font-semibold mb-4 text-white">Quick Links</h4>
                         <ul className="space-y-3">
@@ -38,7 +34,6 @@ const Footer = () => {
                         </ul>
                     </div>
 
-                    {/* 1.3. Legal & Resources */}
                     <div>
                         <h4 className="text-lg font-semibold mb-4 text-white">Resources</h4>
                         <ul className="space-y-3">
@@ -49,7 +44,6 @@ const Footer = () => {
                         </ul>
                     </div>
 
-                    {/* 1.4. Contact Info (Mobile အတွက် Grid နေရာယူပါ) */}
                     <div>
                         <h4 className="text-lg font-semibold mb-4 text-white">Contact</h4>
                         <ul className="space-y-3">
@@ -77,7 +71,6 @@ const Footer = () => {
                     </div>
                 </div>
 
-                {/* 2. Copyright & Bottom Bar */}
                 <div className="pt-6 pb-6 text-center text-gray-500 text-xs">
                     &copy; {new Date().getFullYear()} CareNet. All rights reserved. Built with ❤️ for Humanity.
                 </div>

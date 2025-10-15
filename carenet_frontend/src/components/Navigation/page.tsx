@@ -18,13 +18,11 @@ import {
   Globe,
   Bell,
   CreditCard,
-  BookOpen
+  BookOpen,
 } from "lucide-react";
 import { Button } from "../../app/client/ui/button";
 import { authStore } from "@/app/store/auth-result.store";
 import { useRouter, usePathname } from "next/navigation";
-
-// Import your API function and types
 import { getMyProfile } from "@/app/client/anonymous/client";
 import { ProfileResult } from "@/app/dto/common";
 
@@ -35,22 +33,20 @@ const Navigation = () => {
   const [notificationCount, setNotificationCount] = useState(3);
   const [userProfile, setUserProfile] = useState<ProfileResult | null>(null);
   const [profileLoading, setProfileLoading] = useState(false);
+
   const router = useRouter();
   const pathname = usePathname();
-
   const { auth, clearAuth } = authStore();
   const isAuthenticated = !!auth;
 
-  // Handle scroll effect
+  // Scroll effect
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 0);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Fetch user profile data
+  // Fetch profile
   useEffect(() => {
     const fetchUserProfile = async () => {
       if (isAuthenticated) {
@@ -65,10 +61,10 @@ const Navigation = () => {
         }
       }
     };
-
     fetchUserProfile();
   }, [isAuthenticated]);
 
+  // Navigation links
   const visitorLinks = [
     { href: "/", label: "Home", icon: Home, description: "Welcome to CareNet" },
     { href: "/categories", label: "Categories", icon: Heart, description: "Explore causes" },
@@ -87,6 +83,7 @@ const Navigation = () => {
 
   const linksToShow = isAuthenticated ? userLinks : visitorLinks;
 
+  // Helpers
   const handleLogout = () => {
     clearAuth();
     setUserProfile(null);
@@ -95,92 +92,77 @@ const Navigation = () => {
     router.push("/");
   };
 
-  const handleLinkClick = () => {
+  const handleScrollToSection = (href: string) => {
     setIsMenuOpen(false);
     setIsProfileOpen(false);
-  };
 
-  const handleScrollToSection = (id: string) => {
-    if (id.startsWith("#")) {
-      const section = document.querySelector(id);
-      if (section) {
-        section.scrollIntoView({ behavior: "smooth" });
+    if (href.startsWith("#")) {
+      // Check if we are already on the root page.
+      if (pathname === "/") {
+        // If on the root page, just scroll.
+        const section = document.querySelector(href);
+        if (section) {
+          section.scrollIntoView({ behavior: "smooth" });
+        }
+      } else {
+        // If on another page, navigate to the root page with the hash.
+        router.push(`/${href}`);
       }
     } else {
-      router.push(id);
+      // Regular client-side navigation
+      router.push(href);
     }
-    setIsMenuOpen(false);
-    setIsProfileOpen(false);
   };
 
   const isActiveLink = (href: string) => {
     if (href === "/") return pathname === "/";
+    // Check for hash links (only active on the homepage if the hash matches)
+    if (href.startsWith("#")) {
+      return pathname === "/" && window.location.hash === href;
+    }
     return pathname.startsWith(href);
   };
 
-  // Get user display name
   const getUserDisplayName = () => {
     if (profileLoading) return "Loading...";
     if (userProfile?.name) return userProfile.name;
     return "User";
   };
 
-  // Get user email
-  const getUserEmail = () => {
-    if (userProfile?.email) return userProfile.email;
-    return "";
-  };
-
-  // Get user role display text
-  const getUserRole = () => {
-    if (userProfile?.role) {
-      return userProfile.role === "ADMIN" ? "Administrator" : "Member";
-    }
-    return "Member";
-  };
+  const getUserEmail = () => userProfile?.email || "";
+  const getUserRole = () => (userProfile?.role === "ADMIN" ? "Administrator" : "Member");
 
   return (
     <>
-      {/* Navigation Bar - Content Width Only */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled 
-          ? "bg-white/95 backdrop-blur-xl shadow-2xl border-b border-gray-100/50" 
-          : "bg-gradient-to-r from-white/95 via-blue-50/95 to-white/95 backdrop-blur-xl border-b border-gray-100/30"
-      }`}>
-        {/* Navigation Content - Wider container */}
-        <div className="max-w-[1920px] mx-auto px-8 lg:px-12 xl:px-16">
-          <div className="flex justify-between items-center h-20">
-            {/* Logo - More spacing */}
-            <Link 
-              href="/" 
-              className="flex items-center gap-4 group relative mr-12"
-              onClick={handleLinkClick}
-            >
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full h-20 ${
+          isScrolled
+            ? "bg-white/90 backdrop-blur-md shadow-lg border-b border-gray-100"
+            : "bg-white/95 backdrop-blur-sm"
+        }`}
+      >
+        <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-12 h-full">
+          <div className="flex justify-between items-center h-full">
+            {/* Logo */}
+            <Link href="/" className="flex items-center gap-3 group" onClick={() => setIsMenuOpen(false)}>
               <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl blur-lg opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500"></div>
-                <div className="relative bg-gradient-to-r from-blue-500 to-purple-600 text-white p-3 rounded-2xl shadow-2xl transform group-hover:scale-105 transition-transform duration-300">
-                  <Heart size={36} className="drop-shadow-md" />
+                <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl blur-md opacity-50 group-hover:opacity-70 transition-opacity duration-500"></div>
+                <div className="relative bg-gradient-to-r from-blue-500 to-purple-600 text-white p-2.5 rounded-xl shadow-xl transform group-hover:scale-105 transition-transform duration-300">
+                  <Heart size={28} className="drop-shadow-sm" />
                 </div>
-                <Sparkles 
-                  size={14} 
-                  className="absolute -top-1 -right-1 text-yellow-300 animate-pulse" 
-                  fill="currentColor"
-                />
+                <Sparkles size={12} className="absolute -top-1 -right-1 text-yellow-300 animate-pulse" fill="currentColor" />
               </div>
-              <div className="flex flex-col">
-                <span className="text-3xl font-black bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent drop-shadow-sm">
+              <div className="flex flex-col leading-none">
+                <span className="text-2xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-purple-700">
                   CareNet
                 </span>
-                <span className="text-xs text-gray-500 font-medium -mt-1 opacity-80">
-                  Community • Hope • Impact
-                </span>
+                <span className="text-xs text-gray-500 font-medium opacity-80 mt-0.5">Community • Hope • Impact</span>
               </div>
             </Link>
 
-            {/* Desktop Navigation - Wider spacing */}
-            <div className="hidden xl:flex items-center gap-12 flex-1">
-              {/* Navigation Links - More spacing between items */}
-              <div className="flex gap-3 flex-1 justify-center">
+            {/* Desktop Menu */}
+            <div className="hidden xl:flex items-center h-full gap-8">
+              <div className="flex h-full gap-1">
                 {linksToShow.map((link) => {
                   const Icon = link.icon;
                   const isActive = isActiveLink(link.href);
@@ -188,153 +170,97 @@ const Navigation = () => {
                     <button
                       key={link.href}
                       onClick={() => handleScrollToSection(link.href)}
-                      className={`relative flex items-center gap-3 px-6 py-4 rounded-2xl font-semibold transition-all duration-300 group min-w-[140px] justify-center ${
+                      className={`relative flex items-center h-full px-5 font-medium transition-all duration-300 group ${
                         isActive
-                          ? "text-blue-600 bg-blue-50 shadow-inner border border-blue-100"
-                          : "text-gray-600 hover:text-blue-600 hover:bg-blue-50/50 hover:border hover:border-blue-50"
+                          ? "text-blue-600"
+                          : "text-gray-600 hover:text-blue-600"
                       }`}
                     >
-                      <Icon size={22} className={`transition-transform group-hover:scale-110 ${
-                        isActive ? "text-blue-500" : "text-gray-400 group-hover:text-blue-400"
-                      }`} />
-                      <span className="text-base">{link.label}</span>
+                      <span className="flex items-center gap-2">
+                        <Icon size={18} className={`transition-colors ${isActive ? "text-blue-500" : "text-gray-400 group-hover:text-blue-500"}`} />
+                        <span className="text-sm">{link.label}</span>
+                      </span>
                       {isActive && (
-                        <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-blue-500 rounded-full"></div>
+                        <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-t-lg shadow-inner-lg"></div>
                       )}
                     </button>
                   );
                 })}
               </div>
 
-              {/* Action Buttons - More spacing */}
-              <div className="flex items-center gap-6 pl-8 border-l border-gray-200">
+              {/* Profile & Buttons */}
+              <div className="flex items-center gap-4 pl-8 border-l border-gray-100">
                 {!isAuthenticated ? (
                   <>
                     <Link href="/login">
-                      <Button
-                        variant="outline"
-                        className="rounded-2xl px-8 py-3 text-base font-semibold border-2 border-gray-300 hover:border-blue-400 hover:text-blue-600 hover:shadow-md transition-all duration-300 hover:scale-105 min-w-[120px]"
-                      >
+                      <Button variant="outline" className="rounded-full px-6 py-2 text-sm font-semibold border-gray-300 hover:bg-blue-50">
                         Sign In
                       </Button>
                     </Link>
                     <Link href="/register">
-                      <Button
-                        variant="gradient"
-                        className="rounded-2xl px-8 py-3 text-base font-semibold bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 min-w-[140px]"
-                      >
+                      <Button variant="gradient" className="rounded-full px-6 py-2 text-sm font-semibold">
                         Join Free
                       </Button>
                     </Link>
                   </>
                 ) : (
                   <>
-                    {/* Notification Bell */}
-                    <button className="relative p-4 rounded-2xl hover:bg-blue-50 transition-all duration-300 group">
-                      <Bell size={24} className="text-gray-600 group-hover:text-blue-600 transition-colors" />
+                    <button className="relative p-2 rounded-full hover:bg-blue-50 transition-colors">
+                      <Bell size={20} className="text-gray-600" />
                       {notificationCount > 0 && (
-                        <span className="absolute -top-1 -right-1 w-6 h-6 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-bold animate-pulse">
+                        <span className="absolute -top-0.5 -right-0.5 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-bold ring-2 ring-white animate-pulse">
                           {notificationCount}
                         </span>
                       )}
                     </button>
 
-                    {/* Start Campaign Button */}
                     <Link href="/member/campaign/create">
-                      <Button
-                        variant="gradient"
-                        className="rounded-2xl px-8 py-3 text-base font-semibold bg-gradient-to-r from-emerald-500 to-blue-500 hover:from-emerald-600 hover:to-blue-600 shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 flex items-center gap-3 min-w-[160px]"
-                      >
-                        <PlusCircle size={22} />
-                        Create Campaign
+                      <Button variant="gradient" className="rounded-full px-4 py-2 text-sm font-semibold flex items-center gap-2">
+                        <PlusCircle size={18} /> Campaign
                       </Button>
                     </Link>
 
-                    {/* Profile Dropdown */}
                     <div className="relative">
-                      <Button
-                        variant="ghost"
-                        className="flex items-center gap-4 rounded-2xl px-5 py-3 hover:bg-blue-50 transition-all duration-300 group min-w-[200px]"
+                      <button
+                        className="flex items-center gap-3 rounded-full pr-2 py-1.5 pl-3 hover:bg-blue-50 transition-all duration-200 group border border-transparent hover:border-blue-200"
                         onClick={() => setIsProfileOpen(!isProfileOpen)}
                       >
-                        <div className="relative">
-                          {/* User Profile Image or Default Avatar */}
-                          {userProfile?.profileImage ? (
-                            <img 
-                              src={userProfile.profileImage} 
-                              alt={getUserDisplayName()}
-                              className="w-12 h-12 rounded-2xl object-cover shadow-lg group-hover:shadow-xl transition-all"
-                            />
-                          ) : (
-                            <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all">
-                              <User size={24} className="text-white" />
-                            </div>
-                          )}
-                          <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-400 border-2 border-white rounded-full"></div>
+                        {userProfile?.profileImage ? (
+                          <img src={userProfile.profileImage} alt={getUserDisplayName()} className="w-8 h-8 rounded-full object-cover shadow-md" />
+                        ) : (
+                          <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center shadow-md">
+                            <User size={16} className="text-white" />
+                          </div>
+                        )}
+                        <div className="flex flex-col items-start leading-none hidden sm:flex">
+                          <span className="text-sm font-semibold text-gray-900 truncate max-w-[100px]">{getUserDisplayName()}</span>
+                          <span className="text-xs text-gray-500 truncate">{getUserRole()}</span>
                         </div>
-                        <div className="flex flex-col items-start flex-1">
-                          <span className="text-sm font-semibold text-gray-900 truncate">
-                            {getUserDisplayName()}
-                          </span>
-                          <span className="text-xs text-gray-500 truncate">
-                            {getUserRole()}
-                          </span>
-                        </div>
-                        <ChevronDown
-                          size={18}
-                          className={`text-gray-400 transition-transform duration-300 flex-shrink-0 ${
-                            isProfileOpen ? "rotate-180" : ""
-                          }`}
-                        />
-                      </Button>
+                        <ChevronDown size={16} className={`text-gray-400 transition-transform ${isProfileOpen ? "rotate-180" : ""}`} />
+                      </button>
 
                       {isProfileOpen && (
-                        <div className="absolute right-0 top-16 w-72 bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-gray-100/50 py-3 animate-fadeIn overflow-hidden">
-                          {/* Profile Header */}
-                          <div className="px-5 py-4 border-b border-gray-100/50 bg-gradient-to-r from-blue-50 to-purple-50/30">
-                            <div className="flex items-center gap-4">
-                              {userProfile?.profileImage ? (
-                                <img 
-                                  src={userProfile.profileImage} 
-                                  alt={getUserDisplayName()}
-                                  className="w-14 h-14 rounded-2xl object-cover shadow-lg"
-                                />
-                              ) : (
-                                <div className="w-14 h-14 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg">
-                                  <User size={28} className="text-white" />
-                                </div>
-                              )}
-                              <div className="flex-1 min-w-0">
-                                <p className="font-semibold text-gray-900 text-lg truncate">
-                                  {getUserDisplayName()}
-                                </p>
-                                <p className="text-sm text-gray-500 truncate">
-                                  {getUserEmail()}
-                                </p>
-                                <p className="text-xs text-blue-600 font-medium mt-1">
-                                  {getUserRole()}
-                                </p>
+                        <div className="absolute right-0 top-full mt-3 w-64 bg-white rounded-xl shadow-2xl border border-gray-100 py-2 animate-fadeIn z-50">
+                          <div className="px-4 py-3 border-b border-gray-100/50 flex items-center gap-3">
+                            {userProfile?.profileImage ? (
+                              <img src={userProfile.profileImage} alt={getUserDisplayName()} className="w-10 h-10 rounded-full object-cover shadow-md" />
+                            ) : (
+                              <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center shadow-md">
+                                <User size={20} className="text-white" />
                               </div>
+                            )}
+                            <div className="flex-1 min-w-0">
+                              <p className="font-semibold text-gray-900 text-base truncate">{getUserDisplayName()}</p>
+                              <p className="text-xs text-blue-600 font-medium mt-0.5">{getUserRole()}</p>
                             </div>
                           </div>
-
-                          {/* Menu Items */}
-                          <div className="py-2">
-                            <Link
-                              href="/profile"
-                              className="flex items-center gap-4 px-5 py-3 text-gray-700 hover:bg-blue-50 transition-all duration-200 group"
-                              onClick={() => setIsProfileOpen(false)}
-                            >
-                              <User size={20} className="text-gray-400 group-hover:text-blue-500 flex-shrink-0" />
-                              <span className="text-base">My Profile</span>
+                          <div className="py-1">
+                            <Link href="/profile" className="flex items-center gap-3 px-4 py-2 text-gray-700 text-sm hover:bg-blue-50 transition-colors" onClick={() => setIsProfileOpen(false)}>
+                              <User size={18} className="text-blue-500" /> My Profile
                             </Link>
-                            <div className="border-t border-gray-100/50 my-2"></div>
-                            <button
-                              onClick={handleLogout}
-                              className="flex items-center gap-4 px-5 py-3 text-red-600 hover:bg-red-50 w-full text-left transition-all duration-200 group"
-                            >
-                              <LogOut size={20} className="group-hover:scale-110 transition-transform flex-shrink-0" />
-                              <span className="text-base">Logout</span>
+                            <div className="border-t border-gray-100 my-1"></div>
+                            <button onClick={handleLogout} className="flex items-center gap-3 px-4 py-2 text-red-600 text-sm hover:bg-red-50 w-full text-left transition-colors">
+                              <LogOut size={18} className="text-red-500" /> Logout
                             </button>
                           </div>
                         </div>
@@ -348,159 +274,74 @@ const Navigation = () => {
             {/* Mobile Menu Button */}
             <div className="xl:hidden flex items-center gap-4">
               {isAuthenticated && (
-                <button className="relative p-4 rounded-2xl hover:bg-blue-50 transition-all">
+                <button className="relative p-2 rounded-full hover:bg-blue-50 transition-colors">
                   <Bell size={24} className="text-gray-600" />
                   {notificationCount > 0 && (
-                    <span className="absolute -top-1 -right-1 w-6 h-6 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-bold">
+                    <span className="absolute -top-0.5 -right-0.5 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-bold ring-2 ring-white">
                       {notificationCount}
                     </span>
                   )}
                 </button>
               )}
-              <Button
-                variant="ghost"
-                className="p-4 rounded-2xl hover:bg-blue-50 transition-all"
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-              >
-                {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+              <Button variant="ghost" className="p-2 rounded-full hover:bg-blue-50 transition-colors" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+                {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
               </Button>
             </div>
           </div>
         </div>
 
-        {/* Mobile Menu - Full Width */}
+        {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="xl:hidden absolute top-20 left-0 right-0 bg-white/98 backdrop-blur-2xl border-b border-gray-100/50 shadow-2xl animate-slideDown">
-            <div className="max-w-[1920px] mx-auto px-8 py-8">
-              {/* User Info in Mobile Menu */}
-              {isAuthenticated && userProfile && (
-                <div className="flex items-center gap-5 px-5 py-5 mb-6 bg-gradient-to-r from-blue-50 to-purple-50/30 rounded-2xl">
-                  {userProfile?.profileImage ? (
-                    <img 
-                      src={userProfile.profileImage} 
-                      alt={getUserDisplayName()}
-                      className="w-16 h-16 rounded-2xl object-cover shadow-lg"
-                    />
-                  ) : (
-                    <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg">
-                      <User size={28} className="text-white" />
-                    </div>
-                  )}
-                  <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-gray-900 text-xl">
-                      {getUserDisplayName()}
-                    </p>
-                    <p className="text-base text-gray-500 truncate">
-                      {getUserEmail()}
-                    </p>
-                    <p className="text-sm text-blue-600 font-medium mt-1">
-                      {getUserRole()}
-                    </p>
-                  </div>
+          <div className="xl:hidden w-full bg-white shadow-xl border-t border-gray-100 absolute top-20 left-0 animate-slideDown">
+            <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-12 py-4 flex flex-col gap-1">
+              {linksToShow.map((link) => {
+                const Icon = link.icon;
+                const isActive = isActiveLink(link.href);
+                return (
+                  <button
+                    key={link.href}
+                    onClick={() => handleScrollToSection(link.href)}
+                    className={`flex items-center gap-4 px-4 py-3 rounded-lg w-full text-left transition-all duration-200 text-sm font-medium ${
+                      isActive
+                        ? "bg-blue-50 text-blue-600 border border-blue-100"
+                        : "text-gray-700 hover:bg-blue-50 hover:text-blue-600"
+                    }`}
+                  >
+                    <Icon size={18} className={`${isActive ? "text-blue-500" : "text-gray-500"}`} />
+                    {link.label}
+                  </button>
+                );
+              })}
+
+              {isAuthenticated && (
+                <div className="mt-2 pt-2 border-t border-gray-100 flex flex-col gap-2">
+                  <Link href="/profile">
+                    <Button variant="outline" className="w-full rounded-lg py-3 text-sm">Profile</Button>
+                  </Link>
+                  <Button variant="ghost" className="w-full rounded-lg py-3 text-sm text-red-600 hover:bg-red-50" onClick={handleLogout}>
+                    <LogOut size={18} /> <span className="ml-2">Logout</span>
+                  </Button>
                 </div>
               )}
-
-              {/* Navigation Links - More spacing */}
-              <div className="space-y-3 mb-8">
-                {linksToShow.map((link) => {
-                  const Icon = link.icon;
-                  const isActive = isActiveLink(link.href);
-                  return (
-                    <button
-                      key={link.href}
-                      onClick={() => handleScrollToSection(link.href)}
-                      className={`flex items-center gap-5 px-5 py-5 rounded-2xl w-full text-left transition-all duration-200 group ${
-                        isActive
-                          ? "bg-blue-50 text-blue-600 shadow-inner border border-blue-100"
-                          : "text-gray-700 hover:bg-blue-50 hover:text-blue-600 hover:border hover:border-blue-50"
-                      }`}
-                    >
-                      <div className={`p-3 rounded-xl transition-all duration-200 ${
-                        isActive 
-                          ? "bg-blue-100 text-blue-600" 
-                          : "bg-gray-100 text-gray-400 group-hover:bg-blue-100 group-hover:text-blue-500"
-                      }`}>
-                        <Icon size={24} />
-                      </div>
-                      <div className="flex-1">
-                        <div className="font-semibold text-xl">{link.label}</div>
-                        <div className="text-base text-gray-500">{link.description}</div>
-                      </div>
-                      {isActive && (
-                        <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Action Buttons - More spacing */}
-              <div className="space-y-4 pt-8 border-t border-gray-100/50">
-                {!isAuthenticated ? (
-                  <>
-                    <Link href="/login" onClick={handleLinkClick}>
-                      <Button
-                        variant="outline"
-                        className="w-full justify-center rounded-2xl py-5 text-lg font-semibold border-2 border-gray-300 hover:border-blue-400 hover:text-blue-600 transition-all"
-                      >
+               {!isAuthenticated && (
+                <div className="mt-2 pt-2 border-t border-gray-100 flex flex-col gap-2">
+                  <Link href="/login">
+                      <Button variant="outline" className="w-full rounded-lg py-3 text-sm">
                         Sign In
                       </Button>
                     </Link>
-                    <Link href="/register" onClick={handleLinkClick}>
-                      <Button
-                        variant="gradient"
-                        className="w-full justify-center rounded-2xl py-5 text-lg font-semibold bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 shadow-lg transition-all"
-                      >
-                        Join CareNet
+                    <Link href="/register">
+                      <Button variant="gradient" className="w-full rounded-lg py-3 text-sm">
+                        Join Free
                       </Button>
                     </Link>
-                  </>
-                ) : (
-                  <>
-                    <Link href="/member/campaign/create" onClick={handleLinkClick}>
-                      <Button
-                        variant="gradient"
-                        className="w-full justify-center rounded-2xl py-5 text-lg font-semibold bg-gradient-to-r from-emerald-500 to-blue-500 hover:from-emerald-600 hover:to-blue-600 shadow-lg transition-all flex items-center gap-4"
-                      >
-                        <PlusCircle size={24} />
-                        Start Campaign
-                      </Button>
-                    </Link>
-                    <div className="grid grid-cols-2 gap-4">
-                      <Link href="/profile" onClick={handleLinkClick}>
-                        <Button
-                          variant="outline"
-                          className="w-full justify-center rounded-2xl py-4 text-base font-semibold border-2 border-gray-300 hover:border-blue-400 hover:text-blue-600 transition-all flex items-center gap-3"
-                        >
-                          <User size={20} />
-                          Profile
-                        </Button>
-                      </Link>
-                      <Button
-                        variant="ghost"
-                        className="w-full justify-center rounded-2xl py-4 text-base font-semibold text-red-600 hover:bg-red-50 transition-all flex items-center gap-3"
-                        onClick={handleLogout}
-                      >
-                        <LogOut size={20} />
-                        Logout
-                      </Button>
-                    </div>
-                  </>
-                )}
-              </div>
-
-              {/* Footer */}
-              <div className="pt-8 mt-8 border-t border-gray-100/50 text-center">
-                <p className="text-base text-gray-500">
-                  Making the world better, together 🌍
-                </p>
-              </div>
+                </div>
+              )}
             </div>
           </div>
         )}
       </nav>
 
-      {/* Spacer for fixed navigation */}
       <div className="h-20"></div>
     </>
   );

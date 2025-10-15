@@ -1,8 +1,6 @@
-// 📂 app/campaign/[campaignId]/CampaignDetailContainer.tsx
 
 "use client";
 import React, { useEffect, useState } from "react";
- // သင့် API path ကို မှန်ကန်စွာ ပြောင်းပါ
 import DetailAndDonateLayout from "./DetailAndDonateLayout";
 
 import { getMyCampignDetails } from "@/app/client/anonymous/client";

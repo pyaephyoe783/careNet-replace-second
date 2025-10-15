@@ -2,7 +2,7 @@
 
 import { ApiResponse } from "../../dto";
 import { anonymousClient, securedClient } from "../instance";
-import { AddressResult, AuthResult, CampaignResult, DistrinctDto, DonationDetails, DonationForm, RegionDto, SignInForm, SignUpForm, ProfileResult, LedgerDto, ExpenseEntryForm, AdminForm, ExpenseEntryDto } from "../../dto/common";
+import { AddressResult, AuthResult, CampaignResult, DistrinctDto, DonationDetails, DonationForm, RegionDto, SignInForm, SignUpForm, ProfileResult, LedgerDto, ExpenseEntryForm, AdminForm, ExpenseEntryDto, MemberDetails, CategoryForm } from "../../dto/common";
 import { handleError } from "../../dto/errorhandler";
 
 
@@ -13,6 +13,14 @@ export async function signInRequest(form : SignInForm):ApiResponse<AuthResult> {
 }
 
 
+// export async function signUpRequest(form: SignUpForm, profileImage?: File | null) {
+//     const formData = new FormData();
+//     formData.append("form", new Blob([JSON.stringify(form)], { type: "application/json" }));
+//   if (profileImage) formData.append("profileImage", profileImage);
+//     const response = await anonymousClient().post('/signup', formData).catch(handleError)
+//   return response;
+// }
+
 export async function signUpRequest(form: SignUpForm, profileImage?: File | null) {
     const formData = new FormData();
     formData.append("form", new Blob([JSON.stringify(form)], { type: "application/json" }));
@@ -21,14 +29,14 @@ export async function signUpRequest(form: SignUpForm, profileImage?: File | null
   return response;
 }
 
+
 export async function updateMyProfile(form: SignUpForm, profileImage?: File | null) {
     const formData = new FormData();
     formData.append("form", new Blob([JSON.stringify(form)], { type: "application/json" }));
   if (profileImage) formData.append("profileImage", profileImage);
-    const response = await securedClient().patch('/member/details/edit', formData).catch(handleError)
+    const response = await securedClient().put('/member/details/edit', formData).catch(handleError)
   return response;
 }
-
 
 export async function refreshToken(token: string):ApiResponse<AuthResult> {
     const response = await anonymousClient().post('/token/refresh', {token : token}).catch(handleError)
@@ -207,11 +215,41 @@ export async function AdminRequesttForm (adminForm : AdminForm) {
     return response.data;
 }   
 
+export async function createCategory(form: CategoryForm, image?: File | null) {
+    const formData = new FormData();
+    formData.append("form", new Blob([JSON.stringify(form)], { type: "application/json"}));
+    if (image) formData.append("image", image);
+    const response = await securedClient().post(`/admin/category`, formData).catch(handleError)
+    return response;
+}
 
 
+export async function updateCategory(id : number, form: CategoryForm, image?: File | null) {
+    const formData = new FormData();
+    formData.append("form", new Blob([JSON.stringify(form)], { type: "application/json"}));
+    if (image) formData.append("image", image);
+    const response = await securedClient().put(`/admin/category/${id}`, formData).catch(handleError)
+    return response;
+}
 
+export async function getAllBranchAdmin():Promise<number> {
+    const response = await securedClient()
+    .get(`/admin/dashboard/totalAdmin`)
+    .catch(handleError);
 
+    return response?.data;
+}
 
+export async function getActiveUser():Promise<number> {
+    const response = await securedClient()
+    .get(`/admin/dashboard/totalActiveUser`)
+    .catch(handleError);
 
+    return response?.data;
+}
 
-
+export async function getMemberDetails(id : string):Promise<MemberDetails> {
+    const client = securedClient();
+    const response = await client.get(`/member/details/${id}`)
+    return response.data
+}

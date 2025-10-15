@@ -13,7 +13,6 @@ export default function AdminRequestFormPage() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
-  // 🟢 Form Submit
   const onSubmit = async (data: AdminForm) => {
     setLoading(true);
     setMessage(null);
@@ -22,7 +21,7 @@ export default function AdminRequestFormPage() {
       console.log("Submitting:", data);
       await AdminRequesttForm(data);
       setMessage("✅ Admin report submitted successfully!");
-      reset(); // clear form
+      reset();
     } catch (error) {
       console.error("Failed to submit admin report:", error);
       setMessage("❌ Failed to submit admin report.");
@@ -36,7 +35,6 @@ export default function AdminRequestFormPage() {
       <h1 className="text-2xl font-bold mb-6 text-gray-800">Admin Request Form</h1>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 bg-white shadow-xl p-6 rounded-2xl border border-gray-200">
-        {/* Title */}
         <div>
           <label className="block mb-1 font-medium">Title</label>
           <input
@@ -47,7 +45,6 @@ export default function AdminRequestFormPage() {
           {errors.title && <p className="text-red-500 text-sm mt-1">{errors.title.message}</p>}
         </div>
 
-        {/* Content */}
         <div>
           <label className="block mb-1 font-medium">Content</label>
           <textarea
@@ -58,7 +55,6 @@ export default function AdminRequestFormPage() {
           {errors.content && <p className="text-red-500 text-sm mt-1">{errors.content.message}</p>}
         </div>
 
-        {/* Submit Button */}
         <button
           type="submit"
           disabled={loading}
@@ -69,7 +65,6 @@ export default function AdminRequestFormPage() {
           {loading ? "Submitting..." : "Submit"}
         </button>
 
-        {/* Message */}
         {message && <p className="text-center mt-4 font-medium">{message}</p>}
       </form>
     </div>

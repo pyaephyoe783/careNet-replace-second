@@ -5,8 +5,6 @@ import HeroSection from "../../../components/HeroSection/HeroSection";
 import Navigation from "../../../components/Navigation/page";
 import DashboardPage from "@/app/(private)/member/dashboard/DashboardPage";
 
-// import CategorySelector from "@/components/Campaign/CategorySelector";
-
 export default function Home() {
   return (
     <div>

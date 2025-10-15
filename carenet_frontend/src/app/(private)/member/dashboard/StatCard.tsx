@@ -9,7 +9,6 @@ interface StatCardProps {
   iconColor: string;
 }
 
-// ✅ Function now typed
 export const getStatCardsData = (store: DashboardStoreType) => [
   {
     title: 'Total Donated',

@@ -12,6 +12,11 @@ export type SignUpForm = {
     township : number
 }
 
+export type CategoryForm = {
+  name : string,
+  description : string
+}
+
 export interface AuthResult {
     email : string
     name : string
@@ -19,14 +24,6 @@ export interface AuthResult {
     accessToken : string
     refreshToken : string
 }
-
-// export interface AuthResultTWo {
-//     email : string
-//     name : string
-//     role : 'Admin' | 'Member' | 'BranchAdmin'
-//     accessToken : string
-//     refreshToken : string
-// }
 
 export interface AddressResult {
     id : number
@@ -40,6 +37,22 @@ export interface CategoryResult {
     imageUrl?: string 
 }
 
+export interface AdminReportDto {
+  id : number
+  title : string
+  content : string
+  requestedUserId : string
+}
+
+export interface NotificationResult {
+  id : number
+  sender : string
+  receiver : string
+  requestedCampaignId : number | null
+  type : | 'CAMPAIGN_REQUEST' | 'CAMPAIGN_REPORT' | 'ADMIN_REPORT' | 'PAYMENT_RECEIVED' | 'SYSTEM_ALERT' | 'MESSAGE'
+  payload : string
+  isRead : boolean
+}
 
 
 export interface CampaignResult {
@@ -77,13 +90,27 @@ export interface DonationForm {
   message?: string; // optional
 }
 
+export interface MemberDetails {
+  email: string;
+  name: string;
+  phone: string;
+  password: string;
+  role: 'Member' | 'BranchAdmin' | 'Admin';
+  enabled: boolean;
+  disabledDuration: number;
+  profileImage: string;
+  townshipId: number;
+  districtId: number;
+  regionId: number;
+  address: string;
+}
+
 export interface DonationDetails {
-  id: number;              // Long → number
-  campaignId: number;      // Long → number
-  campaignName: string;    // String → string
-  categoryName: string;    // String → string
-  amount: number;          // BigDecimal → number
-  donationDate: string;    // LocalDateTime → string (ISO date string)
+  id: number;              
+  campaignId: number;       
+  categoryName: string;   
+  amount: number;          
+  donationDate: string;   
 }
 
 export interface DistrinctDto{
@@ -129,8 +156,28 @@ export interface LedgerDto{
 
 }
 
-
-
+export interface CampaignDetails {
+  id: number;
+  title: string;
+  shortDescription: string;
+  content: string;
+  goalAmount: number;
+  currentAmount: number;
+  durationInDays: number;
+  isOrganization: boolean;
+  organizationName: string;
+  address: string;
+  phone: string;
+  email: string;
+  township: number;
+  categoryIdList: number[];
+  eventType: string;
+  status: string;
+  imageUrls: string[];
+  startDate: string;  
+  endDate: string;
+  createdBy: string;
+}
 
 export interface ExpenseEntryItemForm {
   item: string;

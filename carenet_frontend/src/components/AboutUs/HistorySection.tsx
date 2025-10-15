@@ -5,7 +5,6 @@ const HistorySection = () => (
         </h2>
         <div className="space-y-8 relative pl-6 border-l-4 border-blue-200">
             
-            {/* Timeline Item 1 */}
             <div className="relative">
                 <span className="absolute -left-[30px] top-1 w-5 h-5 bg-blue-600 rounded-full border-4 border-white"></span>
                 <p className="text-xs text-gray-500">2020</p>
@@ -13,7 +12,6 @@ const HistorySection = () => (
                 <p className="text-gray-600">Launched with a mission to help 10,000 children get clean water.</p>
             </div>
 
-            {/* Timeline Item 2 */}
             <div className="relative">
                 <span className="absolute -left-[30px] top-1 w-5 h-5 bg-blue-600 rounded-full border-4 border-white"></span>
                 <p className="text-xs text-gray-500">2021</p>

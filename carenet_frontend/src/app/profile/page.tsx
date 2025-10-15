@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-// import EditUserForm from "./editUserForm";
 
 import {
   getAllRegions,
@@ -49,7 +48,6 @@ export default function ProfilePage() {
         const data = await getMyProfile();
         setProfile(data);
 
-        // Fetch region/district/township names
         const regions = await getAllRegions();
         const region = regions.find((r: Region) => r.id === data.regionId);
         setRegionName(region?.name || "Unknown Region");
@@ -99,7 +97,6 @@ export default function ProfilePage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 py-16 px-4">
       <div className="max-w-3xl mx-auto bg-white/80 backdrop-blur-lg border border-blue-100 shadow-2xl rounded-3xl p-10">
-        {/* Header */}
         <div className="flex flex-col items-center text-center">
           {profile.profileImage ? (
             <img
@@ -122,10 +119,8 @@ export default function ProfilePage() {
           </p>
         </div>
 
-        {/* Divider */}
         <div className="border-t border-gray-200 my-8"></div>
 
-        {/* Info Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-gray-700 text-lg">
           <div className="flex items-center gap-3">
             <Mail className="text-blue-600" /> {profile.email}
@@ -138,7 +133,6 @@ export default function ProfilePage() {
           </div>
         </div>
 
-        {/* Region Info */}
         <div className="mt-10 bg-gradient-to-r from-blue-100 to-purple-100 rounded-2xl p-6 shadow-inner">
           <h2 className="text-xl font-semibold text-gray-800 mb-4 flex items-center gap-2">
             <Globe2 className="text-blue-600" /> Location Information
@@ -159,7 +153,6 @@ export default function ProfilePage() {
           </div>
         </div>
 
-        {/* Account Status */}
         <div className="mt-8 text-center">
           <p className="text-gray-600 text-lg">
             Account Status:{" "}

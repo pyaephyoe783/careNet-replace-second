@@ -6,7 +6,6 @@ import { BarChart3, Edit } from 'lucide-react';
 import { getLedgerByCampaignId } from '@/app/client/anonymous/client';
 
 const MemberCampaignCard: React.FC<MemberCampaignCardProps> = ({ campaign }) => {
-    // const manageUrl = `/member/campaign/manage/${campaign.id}`;
     const [ ledgerId, setLedgerId ] = React.useState<number>(0);
 
     const fetchLedgerId = async () => {
@@ -57,7 +56,6 @@ const MemberCampaignCard: React.FC<MemberCampaignCardProps> = ({ campaign }) => 
                 </div>
 
                 <div className="mt-5 flex justify-between gap-3">
-                    {/* Edit Campaign */}
                     <Link 
                         href={`/member/campaign/manage/${campaign.id}/edit`} 
                         className="flex-1 py-3 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 transition duration-150 text-sm text-center flex items-center justify-center gap-2 shadow-md hover:shadow-lg"
@@ -65,7 +63,6 @@ const MemberCampaignCard: React.FC<MemberCampaignCardProps> = ({ campaign }) => 
                         <Edit size={16}/> Edit Details
                     </Link>
 
-                    {/* Go to Ledger Create Page */}
                     <Link 
                         href={`/member/campaign/manage/${campaign.id}/ledger/${ledgerId}`} 
                         className="flex-1 py-3 bg-gray-100 text-gray-800 font-bold border border-gray-300 rounded-xl hover:bg-gray-200 transition duration-150 text-sm text-center flex items-center justify-center gap-2 shadow-sm"
